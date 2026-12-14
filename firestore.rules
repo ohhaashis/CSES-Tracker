@@ -19,7 +19,7 @@ service cloud.firestore {
     // ---------- users/{uid} ----------
     function validUser(d) {
       return d.keys().hasOnly(['handle', 'handleLower', 'cfRating', 'cfRank', 'cfAvatar',
-                               'verified', 'theme', 'createdAt'])
+                               'verified', 'theme', 'createdAt', 'dailyGoal', 'isPublic'])
         && d.keys().hasAll(['handle', 'handleLower', 'verified', 'theme', 'createdAt'])
         && d.handle is string
         && d.handle.matches('^[A-Za-z0-9_.-]{3,24}$')
@@ -30,7 +30,9 @@ service cloud.firestore {
             || (d.cfAvatar is string && d.cfAvatar.size() <= 500))
         && d.verified is bool
         && d.theme in ['light', 'dark']
-        && d.createdAt is timestamp;
+        && d.createdAt is timestamp
+        && (!('dailyGoal' in d) || (d.dailyGoal is int && d.dailyGoal >= 1 && d.dailyGoal <= 10))
+        && (!('isPublic' in d) || d.isPublic is bool);
     }
 
     match /users/{uid} {
@@ -87,6 +89,48 @@ service cloud.firestore {
 
       allow update: if false;
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // ---------- publicProfiles/{handleLower} ----------
+    // Read-only summary for /u/:handle. Contains counts only: no email, notes or uid.
+    function ownsHandle(h) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/handles/$(h))
+        && get(/databases/$(database)/documents/handles/$(h)).data.uid == request.auth.uid;
+    }
+
+    function validCount(n) {
+      return n is int && n >= 0 && n <= 100000;
+    }
+
+    function validPublic(h, d) {
+      return d.keys().hasOnly(['handle', 'cfRating', 'cfRank', 'cfAvatar', 'verified',
+                               'totalSolved', 'sectionCounts', 'difficultyCounts',
+                               'currentStreak', 'longestStreak', 'dailyCounts', 'updatedAt'])
+        && d.keys().hasAll(['handle', 'verified', 'totalSolved', 'sectionCounts',
+                            'difficultyCounts', 'currentStreak', 'longestStreak',
+                            'dailyCounts', 'updatedAt'])
+        && d.handle is string
+        && d.handle.lower() == h
+        && (!('cfRating' in d) || d.cfRating == null || d.cfRating is int)
+        && (!('cfRank' in d) || d.cfRank == null || (d.cfRank is string && d.cfRank.size() <= 40))
+        && (!('cfAvatar' in d) || d.cfAvatar == null
+            || (d.cfAvatar is string && d.cfAvatar.size() <= 500))
+        && d.verified is bool
+        && validCount(d.totalSolved)
+        && d.sectionCounts is map && d.sectionCounts.size() <= 40
+        && d.difficultyCounts is map
+        && d.difficultyCounts.keys().hasOnly(['Easy', 'Medium', 'Hard'])
+        && validCount(d.currentStreak)
+        && validCount(d.longestStreak)
+        && d.dailyCounts is map && d.dailyCounts.size() <= 400
+        && d.updatedAt == request.time; // must be serverTimestamp()
+    }
+
+    match /publicProfiles/{h} {
+      allow read: if true;
+      allow create, update: if ownsHandle(h) && validPublic(h, request.resource.data);
+      allow delete: if ownsHandle(h);
     }
 
     // Everything else is denied.

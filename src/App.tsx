@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import {
   AppLayout,
+  PublicShell,
   RequireNeedsHandle,
   RequireReady,
   RequireSignedOut,
@@ -15,6 +16,7 @@ import { LinkHandlePage } from './pages/LinkHandlePage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { PublicProfilePage } from './pages/PublicProfilePage';
 import { SheetPage } from './pages/SheetPage';
 import { SignupPage } from './pages/SignupPage';
 
@@ -56,6 +58,9 @@ export default function App() {
                     <Route path="/sheet" element={<SheetPage />} />
                     <Route path="/profile" element={<ProfilePage />} />
                   </Route>
+                </Route>
+                <Route element={<PublicShell />}>
+                  <Route path="/u/:handle" element={<PublicProfilePage />} />
                 </Route>
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>

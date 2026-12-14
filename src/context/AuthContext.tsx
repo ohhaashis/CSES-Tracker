@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { auth, db } from '../lib/firebase';
 import { errorMessage } from '../lib/errors';
+import { normalizeGoal } from '../lib/stats';
 import type { UserProfile } from '../types';
 
 /**
@@ -36,6 +37,8 @@ function toProfile(d: DocumentData): UserProfile {
     verified: d.verified === true,
     theme: d.theme === 'dark' ? 'dark' : 'light',
     createdAt: d.createdAt instanceof Timestamp ? d.createdAt : null,
+    dailyGoal: normalizeGoal(d.dailyGoal),
+    isPublic: d.isPublic !== false,
   };
 }
 

@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+  activityYears,
   addDays,
+  buildPublicSummary,
+  buildYearHeatmap,
+  countActiveDays,
+  goalProgress,
+  nextUnsolved,
+  normalizeGoal,
+  randomUnsolved,
+  relativeTime,
+  streakState,
   buildHeatmap,
   computeStats,
   computeStreaks,
@@ -223,5 +233,151 @@ describe('memoizeOne', () => {
     f(obj, 'y');
     f({}, 'y');
     expect(calls).toBe(3);
+  });
+});
+
+describe('streakState (flame color)', () => {
+  const today = parseDayKey('2024-06-15');
+
+  it('is active (lit flame) when something was solved today', () => {
+    expect(streakState(countsOf('2024-06-14', '2024-06-15'), today)).toBe('active');
+    expect(streakState(countsOf('2024-06-15'), today)).toBe('active');
+  });
+
+  it('is pending (grey flame + hint) when only yesterday has activity', () => {
+    expect(streakState(countsOf('2024-06-13', '2024-06-14'), today)).toBe('pending');
+  });
+
+  it('is none when the streak is broken or never started', () => {
+    expect(streakState(new Map(), today)).toBe('none');
+    expect(streakState(countsOf('2024-06-13'), today)).toBe('none');
+  });
+
+  it('handles the day boundary in local time', () => {
+    // 23:30 local on Jun 14 counts for "yesterday", not "today".
+    const c = countSolvedByDay({ '1': solved(new Date(2024, 5, 14, 23, 30)) });
+    expect(streakState(c, today)).toBe('pending');
+    expect(streakState(c, parseDayKey('2024-06-14'))).toBe('active');
+  });
+});
+
+describe('active days and max streak', () => {
+  it('counts distinct active days', () => {
+    expect(countActiveDays(countsOf('2024-01-01', '2024-01-01', '2024-01-03'))).toBe(2);
+    expect(countActiveDays(new Map([['2024-01-01', 0]]))).toBe(0);
+  });
+
+  it('reports active days and max streak for the visible heatmap range', () => {
+    const counts = countsOf(
+      '2023-12-30',
+      '2023-12-31',
+      '2024-01-01',
+      '2024-01-02', // run crosses the year boundary
+      '2024-03-01',
+    );
+    const y2024 = buildYearHeatmap(counts, 2024, parseDayKey('2024-06-15'));
+    expect(y2024.activeDays).toBe(3);
+    expect(y2024.maxStreak).toBe(2); // only Jan 1-2 are inside 2024
+    expect(y2024.total).toBe(3);
+    const y2023 = buildYearHeatmap(counts, 2023, parseDayKey('2024-06-15'));
+    expect(y2023.activeDays).toBe(2);
+  });
+
+  it('leaves future days of the current year empty', () => {
+    const hm = buildYearHeatmap(new Map(), 2024, parseDayKey('2024-06-15'));
+    const cells = hm.weeks.flat().filter((c) => c !== null);
+    expect(cells[0]!.key).toBe('2024-01-01');
+    expect(cells[cells.length - 1]!.key).toBe('2024-06-15');
+  });
+
+  it('lists years with activity, newest first', () => {
+    expect(activityYears(countsOf('2022-05-01', '2024-01-01', '2024-02-01'))).toEqual([2024, 2022]);
+  });
+});
+
+describe('daily goal', () => {
+  it('normalizes stored goals to 1..10 with a default of 2', () => {
+    expect(normalizeGoal(undefined)).toBe(2);
+    expect(normalizeGoal('3')).toBe(2);
+    expect(normalizeGoal(2.5)).toBe(2);
+    expect(normalizeGoal(0)).toBe(1);
+    expect(normalizeGoal(99)).toBe(10);
+    expect(normalizeGoal(4)).toBe(4);
+  });
+
+  it('tracks progress toward the goal', () => {
+    expect(goalProgress(1, 2)).toEqual({ solved: 1, goal: 2, reached: false, fraction: 0.5 });
+    expect(goalProgress(2, 2).reached).toBe(true);
+    expect(goalProgress(5, 2)).toMatchObject({ reached: true, fraction: 1 });
+  });
+});
+
+describe('up next / random unsolved', () => {
+  it('picks the first unsolved problem in sheet order', () => {
+    expect(nextUnsolved(SECTIONS, {})?.problem.id).toBe('1');
+    const p: Record<string, ProgressEntry> = {
+      '1': solved('2024-01-01T12:00:00Z'),
+      '2': solved('2024-01-01T12:00:00Z'),
+    };
+    expect(nextUnsolved(SECTIONS, p)?.problem.id).toBe('3');
+    p['3'] = solved('2024-01-01T12:00:00Z');
+    const next = nextUnsolved(SECTIONS, p);
+    expect(next?.problem.id).toBe('10');
+    expect(next?.section.slug).toBe('graphs');
+  });
+
+  it('returns null when everything is solved', () => {
+    const all: Record<string, ProgressEntry> = {};
+    for (const id of ['1', '2', '3', '10', '11']) all[id] = solved('2024-01-01T12:00:00Z');
+    expect(nextUnsolved(SECTIONS, all)).toBeNull();
+    expect(randomUnsolved(SECTIONS, all)).toBeNull();
+  });
+
+  it('picks only unsolved problems, optionally within one section', () => {
+    const p: ProgressMap = {
+      '1': solved('2024-01-01T12:00:00Z'),
+      '10': solved('2024-01-01T12:00:00Z'),
+    };
+    // pool (sheet order): 2, 3, 11
+    expect(randomUnsolved(SECTIONS, p, null, () => 0)?.problem.id).toBe('2');
+    expect(randomUnsolved(SECTIONS, p, null, () => 0.99)?.problem.id).toBe('11');
+    expect(randomUnsolved(SECTIONS, p, 'graphs', () => 0)?.problem.id).toBe('11');
+    expect(randomUnsolved(SECTIONS, p, 'intro', () => 0.999999)?.problem.id).toBe('3');
+  });
+});
+
+describe('relativeTime', () => {
+  const now = new Date(2024, 5, 15, 18, 0);
+  it('formats recent times', () => {
+    expect(relativeTime(new Date(2024, 5, 15, 17, 59, 30), now)).toBe('just now');
+    expect(relativeTime(new Date(2024, 5, 15, 17, 15), now)).toBe('45m ago');
+    expect(relativeTime(new Date(2024, 5, 15, 8, 0), now)).toBe('10h ago');
+  });
+  it('uses calendar days for older times', () => {
+    expect(relativeTime(new Date(2024, 5, 14, 23, 0), now)).toBe('Yesterday');
+    expect(relativeTime(new Date(2024, 5, 12, 9, 0), now)).toBe('3d ago');
+    expect(relativeTime(new Date(2024, 4, 1), now)).toBe('May 1');
+    expect(relativeTime(new Date(2023, 4, 1), now)).toBe('May 1, 2023');
+  });
+});
+
+describe('buildPublicSummary', () => {
+  it('publishes only counts, never notes, and only the last 365 days of activity', () => {
+    const progress: ProgressMap = {
+      '1': { ...solved(new Date(2024, 5, 15, 9)), note: 'secret idea' },
+      '11': solved(new Date(2024, 5, 14, 9)),
+      '2': solved(new Date(2022, 0, 1, 9)), // older than a year
+      '3': { solved: false, solvedAt: null, starred: true, note: 'private' },
+    };
+    const s = buildPublicSummary(SECTIONS, progress, parseDayKey('2024-06-15'));
+    expect(s).toEqual({
+      totalSolved: 3,
+      sectionCounts: { intro: 2, graphs: 1 },
+      difficultyCounts: { Easy: 1, Medium: 1, Hard: 1 },
+      currentStreak: 2,
+      longestStreak: 2,
+      dailyCounts: { '2024-06-14': 1, '2024-06-15': 1 },
+    });
+    expect(JSON.stringify(s)).not.toMatch(/secret|private/);
   });
 });

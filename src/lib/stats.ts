@@ -124,36 +124,54 @@ export interface HeatmapCell {
 }
 
 export interface HeatmapData {
-  /** Columns of 7 rows (Sunday..Saturday); `null` = outside the range. */
+  /** Columns of 7 rows (Sunday..Saturday); `null` = outside the range (or in the future). */
   weeks: (HeatmapCell | null)[][];
   months: { week: number; label: string }[];
+  /** Totals over the visible range. */
   total: number;
+  activeDays: number;
+  maxStreak: number;
 }
 
-/** GitHub-style grid of the last `days` days ending on `today` (inclusive). */
-export function buildHeatmap(
+/**
+ * GitHub/LeetCode-style grid for the calendar days `start..end` (inclusive).
+ * Days after `today` are left empty.
+ */
+export function buildHeatmapRange(
   counts: ReadonlyMap<string, number>,
-  today: Date,
-  days = 365,
+  start: Date,
+  end: Date,
+  today: Date = end,
 ): HeatmapData {
-  const end = addDays(today, 0);
-  const start = addDays(end, -(days - 1));
-  const gridStart = addDays(start, -start.getDay());
+  const first = addDays(start, 0);
+  const last = addDays(end < today ? end : today, 0);
+  const gridEnd = addDays(end, 0);
+  const gridStart = addDays(first, -first.getDay());
 
   const weeks: (HeatmapCell | null)[][] = [];
   let total = 0;
+  let activeDays = 0;
+  let run = 0;
+  let maxStreak = 0;
   for (let i = 0; ; i++) {
     const date = addDays(gridStart, i);
-    if (date > end && i % 7 === 0) break;
+    if (date > gridEnd && i % 7 === 0) break;
     if (i % 7 === 0) weeks.push([]);
     const week = weeks[weeks.length - 1]!;
-    if (date < start || date > end) {
+    if (date < first || date > last) {
       week.push(null);
       continue;
     }
     const key = dayKey(date);
     const count = counts.get(key) ?? 0;
     total += count;
+    if (count > 0) {
+      activeDays++;
+      run++;
+      maxStreak = Math.max(maxStreak, run);
+    } else {
+      run = 0;
+    }
     week.push({ key, date, count, level: heatLevel(count) });
   }
 
@@ -162,13 +180,148 @@ export function buildHeatmap(
     const firstOfMonth = week.find((c) => c && (c.date.getDate() === 1 || w === 0));
     if (!firstOfMonth) return;
     const label = firstOfMonth.date.toLocaleString('en-US', { month: 'short' });
-    const last = months[months.length - 1];
+    const prev = months[months.length - 1];
     // Avoid overlapping labels: a partial first month yields to the next one.
-    if (last && w - last.week < 3) months.pop();
+    if (prev && w - prev.week < 3) months.pop();
     months.push({ week: w, label });
   });
 
-  return { weeks, months, total };
+  return { weeks, months, total, activeDays, maxStreak };
+}
+
+/** The last `days` days ending on `today` (inclusive). */
+export function buildHeatmap(
+  counts: ReadonlyMap<string, number>,
+  today: Date,
+  days = 365,
+): HeatmapData {
+  return buildHeatmapRange(counts, addDays(today, -(days - 1)), today, today);
+}
+
+/** A full calendar year (Jan 1 – Dec 31); days after `today` stay empty. */
+export function buildYearHeatmap(
+  counts: ReadonlyMap<string, number>,
+  year: number,
+  today: Date,
+): HeatmapData {
+  return buildHeatmapRange(counts, new Date(year, 0, 1), new Date(year, 11, 31), today);
+}
+
+/** Calendar years that have at least one solve, newest first. */
+export function activityYears(counts: ReadonlyMap<string, number>): number[] {
+  const years = new Set<number>();
+  for (const [key, n] of counts) if (n > 0) years.add(parseDayKey(key).getFullYear());
+  return [...years].sort((a, b) => b - a);
+}
+
+// ---------------------------------------------------------------- streak state & goals
+
+/**
+ * - active:  solved something today (lit flame)
+ * - pending: streak alive from yesterday, nothing yet today (grey flame + hint)
+ * - none:    no current streak
+ */
+export type StreakState = 'active' | 'pending' | 'none';
+
+export function streakState(counts: ReadonlyMap<string, number>, today: Date): StreakState {
+  if ((counts.get(dayKey(today)) ?? 0) > 0) return 'active';
+  if ((counts.get(dayKey(addDays(today, -1))) ?? 0) > 0) return 'pending';
+  return 'none';
+}
+
+/** Number of distinct days with at least one solve. */
+export function countActiveDays(counts: ReadonlyMap<string, number>): number {
+  let n = 0;
+  for (const c of counts.values()) if (c > 0) n++;
+  return n;
+}
+
+export const DAILY_GOAL_MIN = 1;
+export const DAILY_GOAL_MAX = 10;
+export const DAILY_GOAL_DEFAULT = 2;
+
+/** Coerces any stored value into a valid daily goal (1–10, default 2). */
+export function normalizeGoal(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isInteger(value)) return DAILY_GOAL_DEFAULT;
+  return Math.min(DAILY_GOAL_MAX, Math.max(DAILY_GOAL_MIN, value));
+}
+
+export interface GoalProgress {
+  solved: number;
+  goal: number;
+  reached: boolean;
+  /** 0..1, capped at 1. */
+  fraction: number;
+}
+
+export function goalProgress(solvedToday: number, goal: number): GoalProgress {
+  const g = normalizeGoal(goal);
+  return {
+    solved: solvedToday,
+    goal: g,
+    reached: solvedToday >= g,
+    fraction: Math.min(1, solvedToday / g),
+  };
+}
+
+// ---------------------------------------------------------------- picking problems
+
+export interface PickedProblem {
+  problem: Problem;
+  section: Section;
+}
+
+/** First unsolved problem in sheet order ("Up next"), or null if all are solved. */
+export function nextUnsolved(
+  sections: readonly Section[],
+  progress: ProgressMap,
+): PickedProblem | null {
+  for (const section of sections) {
+    for (const problem of section.problems) {
+      if (!progress[problem.id]?.solved) return { problem, section };
+    }
+  }
+  return null;
+}
+
+/** A uniformly random unsolved problem, optionally limited to one section. */
+export function randomUnsolved(
+  sections: readonly Section[],
+  progress: ProgressMap,
+  sectionSlug: string | null = null,
+  random: () => number = Math.random,
+): PickedProblem | null {
+  const pool: PickedProblem[] = [];
+  for (const section of sections) {
+    if (sectionSlug && section.slug !== sectionSlug) continue;
+    for (const problem of section.problems) {
+      if (!progress[problem.id]?.solved) pool.push({ problem, section });
+    }
+  }
+  if (pool.length === 0) return null;
+  return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))]!;
+}
+
+// ---------------------------------------------------------------- formatting
+
+/** "just now", "5m ago", "2h ago", "Yesterday", "3d ago", "Dec 3", "Dec 3, 2024". */
+export function relativeTime(date: Date, now: Date = new Date()): string {
+  const diffMs = now.getTime() - date.getTime();
+  const days = Math.round(
+    (parseDayKey(dayKey(now)).getTime() - parseDayKey(dayKey(date)).getTime()) / 864e5,
+  );
+  if (days <= 0) {
+    if (diffMs < 60_000) return 'just now';
+    if (diffMs < 3_600_000) return `${Math.floor(diffMs / 60_000)}m ago`;
+    return `${Math.floor(diffMs / 3_600_000)}h ago`;
+  }
+  if (days === 1) return 'Yesterday';
+  if (days < 7) return `${days}d ago`;
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: date.getFullYear() === now.getFullYear() ? undefined : 'numeric',
+  });
 }
 
 // ---------------------------------------------------------------- per section
@@ -230,6 +383,8 @@ export interface DashboardStats {
   solved: number;
   solvedToday: number;
   streaks: Streaks;
+  streakState: StreakState;
+  activeDays: number;
   dayCounts: Map<string, number>;
   sections: SectionProgress[];
   difficulty: Record<Difficulty, { solved: number; total: number }>;
@@ -257,6 +412,8 @@ export function computeStats(
     solved: perSection.reduce((n, s) => n + s.solved, 0),
     solvedToday: dayCounts.get(dayKey(today)) ?? 0,
     streaks: computeStreaks(dayCounts, today),
+    streakState: streakState(dayCounts, today),
+    activeDays: countActiveDays(dayCounts),
     dayCounts,
     sections: perSection,
     difficulty: difficultyProgress(sections, progress),
@@ -284,6 +441,51 @@ export const selectStats = memoizeOne(
     computeStats(sections, progress, parseDayKey(todayKey)),
 );
 
-export const selectHeatmap = memoizeOne((counts: ReadonlyMap<string, number>, todayKey: string) =>
-  buildHeatmap(counts, parseDayKey(todayKey)),
+/** Heatmap for the past 365 days (`year === null`) or a calendar year. */
+export const selectHeatmap = memoizeOne(
+  (counts: ReadonlyMap<string, number>, todayKey: string, year: number | null) => {
+    const today = parseDayKey(todayKey);
+    return year === null ? buildHeatmap(counts, today) : buildYearHeatmap(counts, year, today);
+  },
 );
+
+// ---------------------------------------------------------------- public profile
+
+/** Non-sensitive summary published to `publicProfiles/{handleLower}`. */
+export interface PublicSummary {
+  totalSolved: number;
+  sectionCounts: Record<string, number>;
+  difficultyCounts: Record<Difficulty, number>;
+  currentStreak: number;
+  longestStreak: number;
+  /** "YYYY-MM-DD" -> count, only days with activity in the last 365 days. */
+  dailyCounts: Record<string, number>;
+}
+
+export function buildPublicSummary(
+  sections: readonly Section[],
+  progress: ProgressMap,
+  today: Date,
+): PublicSummary {
+  const stats = computeStats(sections, progress, today);
+  const since = dayKey(addDays(today, -364));
+  const todayKey = dayKey(today);
+  const dailyCounts: Record<string, number> = {};
+  for (const [key, n] of [...stats.dayCounts].sort(([a], [b]) => a.localeCompare(b))) {
+    if (n > 0 && key >= since && key <= todayKey) dailyCounts[key] = n;
+  }
+  const sectionCounts: Record<string, number> = {};
+  for (const sec of stats.sections) sectionCounts[sec.slug] = sec.solved;
+  return {
+    totalSolved: stats.solved,
+    sectionCounts,
+    difficultyCounts: {
+      Easy: stats.difficulty.Easy.solved,
+      Medium: stats.difficulty.Medium.solved,
+      Hard: stats.difficulty.Hard.solved,
+    },
+    currentStreak: stats.streaks.current,
+    longestStreak: stats.streaks.longest,
+    dailyCounts,
+  };
+}
