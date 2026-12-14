@@ -2,61 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Semantic color tokens (RGB channels). Tailwind maps them to classes such as
+ * bg-surface, text-fg, text-muted, border-line (see tailwind.config.js).
+ * Components use these tokens instead of raw grays, so both themes stay in
+ * sync. All text tokens meet WCAG AA (>= 4.5:1) on canvas, surface and surface-2.
+ */
 @layer base {
-  html {
-    @apply bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
+  :root {
+    --canvas: 249 250 251;
+    --surface: 255 255 255;
+    --surface-2: 243 244 246;
+    --line: 229 231 235;
+    --line-soft: 243 244 246;
+    --line-strong: 209 213 219;
+    --fg: 17 24 39;
+    --fg-soft: 55 65 81;
+    --muted: 95 102 116;
+    --accent: 79 70 229;
+    --accent-solid: 79 70 229;
+    --accent-solid-hover: 67 56 202;
+    --accent-soft: 238 242 255;
     color-scheme: light;
   }
+
   html.dark {
+    --canvas: 3 7 18;
+    --surface: 17 24 39;
+    --surface-2: 31 41 55;
+    --line: 39 49 66;
+    --line-soft: 31 41 55;
+    --line-strong: 65 75 92;
+    --fg: 243 244 246;
+    --fg-soft: 209 213 219;
+    --muted: 156 163 175;
+    --accent: 140 150 250;
+    --accent-solid: 79 70 229;
+    --accent-solid-hover: 67 56 202;
+    --accent-soft: 30 33 70;
     color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply bg-canvas text-fg antialiased;
+  }
+  html {
+    /* Anchor jumps (e.g. /sheet#graph-algorithms) land below the sticky navbar. */
+    scroll-padding-top: 4.5rem;
   }
   body {
     @apply min-h-screen font-sans;
   }
+  #root {
+    @apply min-h-screen bg-canvas;
+  }
   /* Visible, consistent keyboard focus everywhere. */
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-indigo-500;
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900;
+    @apply rounded-xl border border-line bg-surface text-fg;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
       transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:text-white;
+    @apply btn bg-accent-solid text-white hover:bg-accent-solid-hover;
   }
   .btn-secondary {
-    @apply btn border border-gray-300 bg-white text-gray-800 hover:bg-gray-50
-      dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800;
+    @apply btn border border-line-strong bg-surface text-fg hover:bg-surface-2;
   }
   .btn-danger {
-    @apply btn bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500;
+    @apply btn bg-red-600 text-white hover:bg-red-700;
   }
   .btn-ghost {
-    @apply btn text-gray-600 hover:bg-gray-100 hover:text-gray-900
-      dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100;
+    @apply btn text-fg-soft hover:bg-surface-2 hover:text-fg;
   }
   .icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors duration-150
-      hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors duration-150
+      hover:bg-surface-2 hover:text-fg;
   }
   .input {
-    @apply block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900
-      placeholder:text-gray-400 transition-colors duration-150 focus:border-indigo-500
-      dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-500;
+    @apply block w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-fg
+      transition-colors duration-150 placeholder:text-muted focus:border-accent;
   }
   .label {
-    @apply mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300;
+    @apply mb-1.5 block text-sm font-medium text-fg-soft;
   }
   .muted {
-    @apply text-gray-500 dark:text-gray-400;
+    @apply text-muted;
   }
   .link {
-    @apply font-medium text-indigo-600 hover:text-indigo-700 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300;
+    @apply font-medium text-accent hover:underline;
   }
 }

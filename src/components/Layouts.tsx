@@ -1,17 +1,32 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Footer } from './Footer';
 import { Logo, Navbar, ThemeToggle } from './Navbar';
 import { ErrorState, FullPageSpinner } from './ui';
 
+/**
+ * BrowserRouter keeps the old scroll position on navigation, which left new
+ * pages scrolled under the sticky navbar. Reset to the top on route changes;
+ * hash links (/sheet#slug) are scrolled to their section by the page itself.
+ */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, left: 0 });
+  }, [pathname, hash]);
+  return null;
+}
+
 /** Main signed-in layout: navbar, page content, footer. */
 export function AppLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <ScrollToTop />
       <a
         href="#main"
-        className="sr-only z-50 rounded-lg bg-indigo-600 px-3 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+        className="sr-only z-50 rounded-lg bg-accent-solid px-3 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
       >
         Skip to content
       </a>
@@ -27,7 +42,7 @@ export function AppLayout() {
 /** Centered card layout for login / signup / link-handle. */
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
         <Logo />
         <ThemeToggle />

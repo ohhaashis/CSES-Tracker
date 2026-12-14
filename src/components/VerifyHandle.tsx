@@ -96,20 +96,20 @@ export function VerifyHandle() {
   }
 
   return (
-    <div className="w-full rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 text-sm dark:border-indigo-500/30 dark:bg-indigo-500/10">
+    <div className="w-full rounded-xl border border-accent/30 bg-accent-soft p-4 text-sm">
       {phase.kind === 'waiting' ? (
         <>
           <div className="flex items-center justify-between gap-3">
             <p className="font-semibold">Verify that you own “{handle}”</p>
             <span
-              className="inline-flex items-center gap-1 font-mono tabular-nums text-indigo-700 dark:text-indigo-300"
+              className="inline-flex items-center gap-1 font-mono tabular-nums text-accent"
               aria-label="Time remaining"
             >
               <Timer className="h-4 w-4" aria-hidden />
               {formatClock(Math.ceil((phase.deadline - now) / 1000))}
             </span>
           </div>
-          <ol className="mt-3 list-decimal space-y-1 pl-5 text-gray-700 dark:text-gray-300">
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-fg-soft">
             <li>
               Submit any code that gives a <strong>Compilation Error</strong> to{' '}
               <a
@@ -125,7 +125,7 @@ export function VerifyHandle() {
             </li>
             <li>Keep this page open. We check automatically every 15 seconds.</li>
           </ol>
-          <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
+          <p className="mt-2 text-xs text-fg-soft">
             Tip: submitting just the text <code>x</code> in C++ is enough.
           </p>
           {lastError && (
@@ -154,7 +154,7 @@ export function VerifyHandle() {
       ) : (
         <>
           <p className="font-semibold">Time’s up</p>
-          <p className="mt-1 text-gray-700 dark:text-gray-300">
+          <p className="mt-1 text-fg-soft">
             We didn’t see a compilation error on 4A from {handle} in time. You can try again.
           </p>
           <div className="mt-3 flex gap-2">

@@ -72,10 +72,10 @@ export function GoogleButton({ onError }: { onError: (msg: string) => void }) {
 
 export function Divider() {
   return (
-    <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500">
-      <span className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+    <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wide text-muted">
+      <span className="h-px flex-1 bg-line" />
       or
-      <span className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+      <span className="h-px flex-1 bg-line" />
     </div>
   );
 }

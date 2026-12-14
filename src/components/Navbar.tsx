@@ -41,7 +41,7 @@ export function Navbar() {
   const { profile } = useAuth();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/90 backdrop-blur dark:border-gray-800 dark:bg-gray-950/90">
+    <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:gap-4">
         <Link to="/" className="mr-1 rounded-lg" aria-label="CSES Tracker home">
           <span className="hidden sm:inline">
@@ -59,8 +59,8 @@ export function Navbar() {
               className={({ isActive }) =>
                 `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100'
-                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100'
+                    ? 'bg-surface-2 text-fg'
+                    : 'text-fg-soft hover:bg-surface-2 hover:text-fg'
                 }`
               }
             >
@@ -74,7 +74,7 @@ export function Navbar() {
           {profile && (
             <Link
               to="/profile"
-              className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-surface-2"
               title={`${profile.handle} on Codeforces`}
             >
               <Avatar src={profile.cfAvatar} name={profile.handle} size={28} />

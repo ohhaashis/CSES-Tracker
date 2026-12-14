@@ -191,14 +191,14 @@ export function DashboardPage() {
               </Link>
             }
           >
-            <ul className="-mx-2 divide-y divide-gray-100 dark:divide-gray-800">
+            <ul className="-mx-2 divide-y divide-line-soft">
               {stats.sections.map((s) => {
                 const remaining = s.total - s.solved;
                 return (
                   <li key={s.slug}>
                     <Link
                       to={`/sheet#${s.slug}`}
-                      className="block rounded-lg px-2 py-3 transition-colors duration-150 hover:bg-gray-50 dark:hover:bg-gray-800/60"
+                      className="block rounded-lg px-2 py-3 transition-colors duration-150 hover:bg-surface-2"
                     >
                       <div className="flex items-baseline justify-between gap-3 text-sm">
                         <span className="font-medium">{s.section}</span>
@@ -263,7 +263,7 @@ export function DashboardPage() {
                         href={r.problem.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
+                        className="inline-flex items-center gap-1 font-medium hover:text-accent hover:underline"
                       >
                         <span className="truncate">{r.problem.name}</span>
                         <ExternalLink className="h-3 w-3 shrink-0 opacity-60" aria-hidden />

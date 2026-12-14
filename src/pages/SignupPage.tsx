@@ -33,9 +33,7 @@ export function SignupPage() {
   return (
     <AuthLayout>
       <div className="card p-6 sm:p-8">
-        <p className="text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
-          Step 1 of 2
-        </p>
+        <p className="text-xs font-medium uppercase tracking-wide text-accent">Step 1 of 2</p>
         <h1 className="mt-1 text-xl font-semibold">Create your account</h1>
         <p className="muted mt-1 text-sm">
           Track every CSES problem you solve, topic by topic. Free and non-commercial.

@@ -19,7 +19,7 @@ const ICONS = { success: CheckCircle2, error: XCircle, info: Info } as const;
 const ICON_COLORS: Record<ToastKind, string> = {
   success: 'text-emerald-600 dark:text-emerald-400',
   error: 'text-red-600 dark:text-red-400',
-  info: 'text-indigo-600 dark:text-indigo-400',
+  info: 'text-accent',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -61,7 +61,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                className="rounded-md p-0.5 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+                className="rounded-md p-0.5 text-muted hover:text-fg"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />

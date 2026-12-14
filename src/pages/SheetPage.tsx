@@ -69,7 +69,7 @@ const ProblemRow = memo(function ProblemRow({
   const hasNote = entry.note.length > 0;
   return (
     <tr
-      className={`border-t border-gray-100 transition-colors duration-150 dark:border-gray-800 ${
+      className={`border-t border-line-soft transition-colors duration-150 ${
         entry.solved ? 'bg-emerald-50/60 dark:bg-emerald-500/[0.06]' : ''
       }`}
     >
@@ -79,7 +79,7 @@ const ProblemRow = memo(function ProblemRow({
           type="checkbox"
           checked={entry.solved}
           onChange={() => onToggle(problem.id)}
-          className="h-[18px] w-[18px] cursor-pointer rounded accent-indigo-600 dark:accent-indigo-400"
+          className="h-[18px] w-[18px] cursor-pointer rounded accent-accent-solid dark:accent-accent"
           aria-label={`Mark "${problem.name}" as solved`}
         />
       </td>
@@ -88,8 +88,8 @@ const ProblemRow = memo(function ProblemRow({
           href={problem.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-1.5 rounded font-medium hover:text-indigo-600 hover:underline dark:hover:text-indigo-400 ${
-            entry.solved ? 'text-gray-600 dark:text-gray-300' : ''
+          className={`inline-flex items-center gap-1.5 rounded font-medium hover:text-accent hover:underline ${
+            entry.solved ? 'text-fg-soft' : ''
           }`}
         >
           {problem.name}
@@ -120,15 +120,13 @@ const ProblemRow = memo(function ProblemRow({
         <button
           type="button"
           onClick={() => onNote(problem)}
-          className={`icon-btn h-8 w-8 ${hasNote ? 'text-indigo-600 dark:text-indigo-400' : ''}`}
+          className={`icon-btn h-8 w-8 ${hasNote ? 'text-accent' : ''}`}
           aria-label={
             hasNote ? `Edit note for "${problem.name}"` : `Add a note to "${problem.name}"`
           }
           title={hasNote ? entry.note : 'Add a note'}
         >
-          <StickyNote
-            className={`h-4 w-4 ${hasNote ? 'fill-indigo-100 dark:fill-indigo-500/20' : ''}`}
-          />
+          <StickyNote className={`h-4 w-4 ${hasNote ? 'fill-accent-soft' : ''}`} />
         </button>
       </td>
     </tr>
@@ -218,7 +216,7 @@ export function SheetPage() {
       <div className="card mb-4 flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
             aria-hidden
           />
           <label htmlFor="search" className="sr-only">
@@ -238,7 +236,7 @@ export function SheetPage() {
           <div
             role="group"
             aria-label="Filter by status"
-            className="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5 dark:border-gray-800 dark:bg-gray-950"
+            className="inline-flex rounded-lg border border-line bg-canvas p-0.5"
           >
             {STATUS_FILTERS.map((f) => (
               <button
@@ -248,8 +246,8 @@ export function SheetPage() {
                 onClick={() => setStatusFilter(f.value)}
                 className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
                   statusFilter === f.value
-                    ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-gray-100'
-                    : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
+                    ? 'bg-surface text-fg shadow-sm ring-1 ring-line'
+                    : 'text-fg-soft hover:text-fg'
                 }`}
               >
                 {f.label}
@@ -341,7 +339,7 @@ export function SheetPage() {
             const open = expanded.has(s.slug);
             const panelId = `panel-${s.slug}`;
             return (
-              <section key={s.slug} id={s.slug} className="card scroll-mt-20 overflow-hidden">
+              <section key={s.slug} id={s.slug} className="card overflow-hidden">
                 <h2>
                   <button
                     type="button"
@@ -355,10 +353,10 @@ export function SheetPage() {
                         return next;
                       })
                     }
-                    className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors duration-150 hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                    className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors duration-150 hover:bg-surface-2"
                   >
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-gray-400 transition-transform duration-150 ${
+                      className={`h-4 w-4 shrink-0 text-muted transition-transform duration-150 ${
                         open ? '' : '-rotate-90'
                       }`}
                       aria-hidden
@@ -385,7 +383,7 @@ export function SheetPage() {
                     <table className="w-full text-sm">
                       <caption className="sr-only">{s.section} problems</caption>
                       <thead>
-                        <tr className="border-t border-gray-100 text-left text-xs font-medium uppercase tracking-wide text-gray-500 dark:border-gray-800 dark:text-gray-400">
+                        <tr className="border-t border-line-soft text-left text-xs font-medium uppercase tracking-wide text-muted">
                           <th scope="col" className="py-2 pl-4 pr-2 font-medium">
                             <span className="sr-only">Status</span>
                             <span aria-hidden>✓</span>

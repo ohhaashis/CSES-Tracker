@@ -79,9 +79,7 @@ export function LinkHandlePage() {
   return (
     <AuthLayout>
       <div className="card p-6 sm:p-8">
-        <p className="text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
-          Step 2 of 2
-        </p>
+        <p className="text-xs font-medium uppercase tracking-wide text-accent">Step 2 of 2</p>
         <h1 className="mt-1 text-xl font-semibold">Link your Codeforces handle</h1>
         <p className="muted mt-1 text-sm">
           Your handle shows up in the navbar with your rank color. Each handle can be linked to one
@@ -111,7 +109,7 @@ export function LinkHandlePage() {
         </form>
 
         {found && (
-          <div className="mt-5 rounded-xl border border-gray-200 p-4 dark:border-gray-800">
+          <div className="mt-5 rounded-xl border border-line p-4">
             <div className="flex items-center gap-4">
               <Avatar src={found.avatar} name={found.handle} size={56} />
               <div className="min-w-0">

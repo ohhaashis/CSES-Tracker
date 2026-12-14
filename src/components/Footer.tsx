@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="border-t border-gray-200 dark:border-gray-800">
+    <footer className="border-t border-line">
       <div className="muted mx-auto max-w-6xl px-4 py-6 text-center text-xs leading-relaxed">
         Problems from the{' '}
         <a

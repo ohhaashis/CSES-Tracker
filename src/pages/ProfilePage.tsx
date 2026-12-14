@@ -137,12 +137,12 @@ export function ProfilePage() {
             <div className="flex flex-wrap items-center gap-2">
               <CfHandle handle={profile.handle} rank={profile.cfRank} className="text-xl" />
               {profile.verified ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
                   <VerifiedBadge className="h-3.5 w-3.5" />
                   Verified
                 </span>
               ) : (
-                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+                <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-fg-soft">
                   Unverified
                 </span>
               )}
@@ -153,15 +153,11 @@ export function ProfilePage() {
             <dl className="muted mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:flex sm:flex-wrap">
               <div>
                 <dt className="inline">Rating: </dt>
-                <dd className="inline font-medium text-gray-900 dark:text-gray-100">
-                  {profile.cfRating ?? 'Unrated'}
-                </dd>
+                <dd className="inline font-medium text-fg">{profile.cfRating ?? 'Unrated'}</dd>
               </div>
               <div>
                 <dt className="inline">CSES solved: </dt>
-                <dd className="inline font-medium text-gray-900 dark:text-gray-100">
-                  {solvedCount}
-                </dd>
+                <dd className="inline font-medium text-fg">{solvedCount}</dd>
               </div>
               {memberSince && (
                 <div className="col-span-2">
@@ -173,7 +169,7 @@ export function ProfilePage() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-gray-100 pt-5 dark:border-gray-800">
+        <div className="mt-5 flex flex-wrap gap-2 border-t border-line-soft pt-5">
           <button type="button" className="btn-secondary" onClick={onRefresh} disabled={refreshing}>
             {refreshing ? (
               <Spinner className="h-4 w-4" />
@@ -228,7 +224,7 @@ export function ProfilePage() {
               Reset progress
             </button>
           </div>
-          <div className="flex flex-col gap-3 border-t border-gray-100 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
+          <div className="flex flex-col gap-3 border-t border-line-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium">Delete account</p>
               <p className="muted text-sm">

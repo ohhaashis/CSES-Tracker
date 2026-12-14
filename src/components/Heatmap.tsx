@@ -9,7 +9,7 @@ const TOP = 18; // room for month labels
 const PAD_TOP = 32; // headroom so the tooltip above the first row isn't clipped
 
 const LEVEL_CLASSES: Record<HeatLevel, string> = {
-  0: 'fill-gray-100 dark:fill-gray-800',
+  0: 'fill-surface-2',
   1: 'fill-indigo-200 dark:fill-indigo-900',
   2: 'fill-indigo-400 dark:fill-indigo-700',
   3: 'fill-indigo-600 dark:fill-indigo-500',
@@ -31,8 +31,10 @@ const fmt = new Intl.DateTimeFormat(undefined, {
 
 interface Tip {
   cell: HeatmapCell;
+  /** Position of the cell's top-center, in the scroll container's content coordinates. */
   x: number;
   y: number;
+  align: 'start' | 'center' | 'end';
 }
 
 /** GitHub-style activity heatmap of the last 365 days, as a plain SVG. */
@@ -49,8 +51,21 @@ export function Heatmap({ counts }: { counts: ReadonlyMap<string, number> }) {
 
   const width = LEFT + weeks.length * STEP;
   const height = TOP + 7 * STEP;
-  // Keep the tooltip inside the card near the left/right edges.
-  const tipAlign = !tip ? 'center' : tip.x < 110 ? 'start' : tip.x > width - 110 ? 'end' : 'center';
+
+  function showTip(cell: HeatmapCell, target: SVGRectElement) {
+    const el = scroller.current;
+    if (!el) return;
+    const r = target.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    const visibleX = r.left - box.left + r.width / 2;
+    setTip({
+      cell,
+      x: visibleX + el.scrollLeft,
+      y: r.top - box.top + el.scrollTop,
+      // Keep the tooltip inside the card near the left/right edges.
+      align: visibleX < 110 ? 'start' : visibleX > el.clientWidth - 110 ? 'end' : 'center',
+    });
+  }
 
   return (
     <div>
@@ -60,19 +75,20 @@ export function Heatmap({ counts }: { counts: ReadonlyMap<string, number> }) {
         style={{ paddingTop: PAD_TOP }}
         onMouseLeave={() => setTip(null)}
       >
+        {/* Scales to the card width; on narrow screens it keeps its natural size and scrolls. */}
         <svg
-          width={width}
-          height={height}
+          viewBox={`0 0 ${width} ${height}`}
+          style={{ minWidth: width }}
           role="img"
           aria-label={`${total} problem${total === 1 ? '' : 's'} solved in the last year`}
-          className="block"
+          className="block h-auto w-full"
         >
           {months.map((m) => (
             <text
               key={`${m.week}-${m.label}`}
               x={LEFT + m.week * STEP}
               y={11}
-              className="fill-gray-500 text-[10px] dark:fill-gray-400"
+              className="fill-muted text-[10px]"
             >
               {m.label}
             </text>
@@ -82,7 +98,7 @@ export function Heatmap({ counts }: { counts: ReadonlyMap<string, number> }) {
               key={d.label}
               x={0}
               y={TOP + d.row * STEP + CELL - 1.5}
-              className="fill-gray-500 text-[10px] dark:fill-gray-400"
+              className="fill-muted text-[10px]"
             >
               {d.label}
             </text>
@@ -98,9 +114,7 @@ export function Heatmap({ counts }: { counts: ReadonlyMap<string, number> }) {
                   height={CELL}
                   rx={2}
                   className={LEVEL_CLASSES[cell.level]}
-                  onMouseEnter={() =>
-                    setTip({ cell, x: LEFT + w * STEP + CELL / 2, y: TOP + row * STEP })
-                  }
+                  onMouseEnter={(e) => showTip(cell, e.currentTarget)}
                 />
               ) : null,
             ),
@@ -111,15 +125,15 @@ export function Heatmap({ counts }: { counts: ReadonlyMap<string, number> }) {
           <div
             role="tooltip"
             className={`pointer-events-none absolute z-10 -translate-y-full whitespace-nowrap ${
-              tipAlign === 'start'
+              tip.align === 'start'
                 ? ''
-                : tipAlign === 'end'
+                : tip.align === 'end'
                   ? '-translate-x-full'
                   : '-translate-x-1/2'
-            } rounded-md bg-gray-900 px-2 py-1 text-xs text-white shadow dark:bg-gray-100 dark:text-gray-900`}
+            } rounded-md bg-fg px-2 py-1 text-xs text-surface shadow`}
             style={{
-              left: tip.x + (tipAlign === 'start' ? -12 : tipAlign === 'end' ? 12 : 0),
-              top: PAD_TOP + tip.y - 6,
+              left: tip.x + (tip.align === 'start' ? -12 : tip.align === 'end' ? 12 : 0),
+              top: tip.y - 6,
             }}
           >
             <span className="font-semibold">

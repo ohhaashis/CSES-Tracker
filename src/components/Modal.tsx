@@ -39,9 +39,9 @@ export function Modal({ title, onClose, children, footer }: ModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose(); // backdrop click
       }}
-      className="w-[calc(100%-2rem)] max-w-md rounded-xl border border-gray-200 bg-white p-0 text-gray-900 shadow-xl backdrop:bg-gray-950/50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100"
+      className="w-[calc(100%-2rem)] max-w-md rounded-xl border border-line bg-surface p-0 text-fg shadow-xl backdrop:bg-gray-950/50"
     >
-      <div className="flex items-center justify-between gap-4 border-b border-gray-200 px-5 py-4 dark:border-gray-800">
+      <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
         <h2 id={titleId} className="font-semibold">
           {title}
         </h2>
@@ -56,7 +56,7 @@ export function Modal({ title, onClose, children, footer }: ModalProps) {
       </div>
       <div className="px-5 py-4">{children}</div>
       {footer && (
-        <div className="flex flex-col-reverse gap-2 border-t border-gray-200 px-5 py-3 sm:flex-row sm:justify-end dark:border-gray-800">
+        <div className="flex flex-col-reverse gap-2 border-t border-line px-5 py-3 sm:flex-row sm:justify-end">
           {footer}
         </div>
       )}
@@ -106,7 +106,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300">{children}</div>
+      <div className="space-y-3 text-sm text-fg-soft">{children}</div>
     </Modal>
   );
 }

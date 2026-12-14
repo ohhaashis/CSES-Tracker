@@ -10,19 +10,14 @@ export function Spinner({ className = 'h-5 w-5' }: { className?: string }) {
 export function FullPageSpinner({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="flex min-h-[60vh] items-center justify-center" role="status">
-      <Spinner className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+      <Spinner className="h-6 w-6 text-accent" />
       <span className="sr-only">{label}</span>
     </div>
   );
 }
 
 export function Skeleton({ className = '' }: { className?: string }) {
-  return (
-    <div
-      className={`animate-pulse rounded-md bg-gray-200 dark:bg-gray-800 ${className}`}
-      aria-hidden
-    />
-  );
+  return <div className={`animate-pulse rounded-md bg-line ${className}`} aria-hidden />;
 }
 
 export function ProgressBar({
@@ -44,10 +39,10 @@ export function ProgressBar({
       aria-valuemax={max}
       aria-valuenow={value}
       aria-label={label}
-      className={`w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-800 ${className}`}
+      className={`w-full overflow-hidden rounded-full bg-line ${className}`}
     >
       <div
-        className="h-full rounded-full bg-indigo-600 transition-[width] duration-150 dark:bg-indigo-400"
+        className="h-full rounded-full bg-accent transition-[width] duration-150"
         style={{ width: `${pct}%` }}
       />
     </div>
@@ -74,7 +69,7 @@ export function DifficultyPill({ difficulty }: { difficulty: Difficulty }) {
 export function VerifiedBadge({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <BadgeCheck
-      className={`shrink-0 text-indigo-600 dark:text-indigo-400 ${className}`}
+      className={`shrink-0 text-accent ${className}`}
       aria-label="Verified handle"
       role="img"
     />
@@ -117,13 +112,13 @@ export function Avatar({
       width={size}
       height={size}
       referrerPolicy="no-referrer"
-      className="shrink-0 rounded-full bg-gray-200 object-cover dark:bg-gray-800"
+      className="shrink-0 rounded-full bg-line object-cover"
       style={{ width: size, height: size }}
     />
   ) : (
     <span
       aria-hidden
-      className="inline-flex shrink-0 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300"
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent-soft font-semibold text-accent"
       style={{ width: size, height: size, fontSize: size * 0.45 }}
     >
       {initial}
@@ -165,7 +160,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
-      <div className="text-gray-400 dark:text-gray-500">{icon}</div>
+      <div className="text-muted">{icon}</div>
       <div>
         <p className="font-semibold">{title}</p>
         {message && <p className="muted mt-1 text-sm">{message}</p>}

@@ -33,13 +33,13 @@ export async function checkCfVerification(handle: string, since: number): Promis
 }
 
 const RANK_COLORS: Record<string, string> = {
-  newbie: 'text-gray-500 dark:text-gray-400',
+  newbie: 'text-muted',
   pupil: 'text-green-700 dark:text-green-400',
   specialist: 'text-cyan-700 dark:text-cyan-400',
   expert: 'text-blue-600 dark:text-blue-400',
   'candidate master': 'text-violet-600 dark:text-violet-400',
-  master: 'text-orange-600 dark:text-orange-400',
-  'international master': 'text-orange-600 dark:text-orange-400',
+  master: 'text-orange-700 dark:text-orange-400',
+  'international master': 'text-orange-700 dark:text-orange-400',
   grandmaster: 'text-red-600 dark:text-red-400',
   'international grandmaster': 'text-red-600 dark:text-red-400',
   'legendary grandmaster': 'text-red-600 dark:text-red-400',
@@ -47,7 +47,7 @@ const RANK_COLORS: Record<string, string> = {
 
 /** Tailwind text color for a Codeforces rank (unrated -> neutral). */
 export function rankColorClass(rank: string | null | undefined): string {
-  return (rank && RANK_COLORS[rank.toLowerCase()]) || 'text-gray-900 dark:text-gray-100';
+  return (rank && RANK_COLORS[rank.toLowerCase()]) || 'text-fg';
 }
 
 export function formatRank(rank: string | null | undefined): string {
