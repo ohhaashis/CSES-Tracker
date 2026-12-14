@@ -2,6 +2,8 @@
 
 A calm, simple personal progress tracker for the [CSES Problem Set](https://cses.fi/problemset): sign up, link your Codeforces handle, tick problems as you solve them, and watch your topic-wise progress and activity heatmap grow.
 
+**Live:** https://cses-tracker-seven.vercel.app
+
 ## Screenshots
 
 _Coming soon._ Add images to `docs/` and reference them here, e.g. `![Dashboard](docs/dashboard.png)`.
