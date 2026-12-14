@@ -1,0 +1,2510 @@
+[
+  {
+    "section": "Introductory Problems",
+    "slug": "introductory-problems",
+    "problems": [
+      {
+        "id": "1068",
+        "name": "Weird Algorithm",
+        "url": "https://cses.fi/problemset/task/1068",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1083",
+        "name": "Missing Number",
+        "url": "https://cses.fi/problemset/task/1083",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1069",
+        "name": "Repetitions",
+        "url": "https://cses.fi/problemset/task/1069",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1094",
+        "name": "Increasing Array",
+        "url": "https://cses.fi/problemset/task/1094",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1070",
+        "name": "Permutations",
+        "url": "https://cses.fi/problemset/task/1070",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1071",
+        "name": "Number Spiral",
+        "url": "https://cses.fi/problemset/task/1071",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1072",
+        "name": "Two Knights",
+        "url": "https://cses.fi/problemset/task/1072",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1092",
+        "name": "Two Sets",
+        "url": "https://cses.fi/problemset/task/1092",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1617",
+        "name": "Bit Strings",
+        "url": "https://cses.fi/problemset/task/1617",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1618",
+        "name": "Trailing Zeros",
+        "url": "https://cses.fi/problemset/task/1618",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1754",
+        "name": "Coin Piles",
+        "url": "https://cses.fi/problemset/task/1754",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1755",
+        "name": "Palindrome Reorder",
+        "url": "https://cses.fi/problemset/task/1755",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2205",
+        "name": "Gray Code",
+        "url": "https://cses.fi/problemset/task/2205",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2165",
+        "name": "Tower of Hanoi",
+        "url": "https://cses.fi/problemset/task/2165",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1622",
+        "name": "Creating Strings",
+        "url": "https://cses.fi/problemset/task/1622",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1623",
+        "name": "Apple Division",
+        "url": "https://cses.fi/problemset/task/1623",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1624",
+        "name": "Chessboard and Queens",
+        "url": "https://cses.fi/problemset/task/1624",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3399",
+        "name": "Raab Game I",
+        "url": "https://cses.fi/problemset/task/3399",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3419",
+        "name": "Mex Grid Construction",
+        "url": "https://cses.fi/problemset/task/3419",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3217",
+        "name": "Knight Moves Grid",
+        "url": "https://cses.fi/problemset/task/3217",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3311",
+        "name": "Grid Coloring I",
+        "url": "https://cses.fi/problemset/task/3311",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2431",
+        "name": "Digit Queries",
+        "url": "https://cses.fi/problemset/task/2431",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1743",
+        "name": "String Reorder",
+        "url": "https://cses.fi/problemset/task/1743",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1625",
+        "name": "Grid Path Description",
+        "url": "https://cses.fi/problemset/task/1625",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Sorting and Searching",
+    "slug": "sorting-and-searching",
+    "problems": [
+      {
+        "id": "1621",
+        "name": "Distinct Numbers",
+        "url": "https://cses.fi/problemset/task/1621",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1084",
+        "name": "Apartments",
+        "url": "https://cses.fi/problemset/task/1084",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1090",
+        "name": "Ferris Wheel",
+        "url": "https://cses.fi/problemset/task/1090",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1091",
+        "name": "Concert Tickets",
+        "url": "https://cses.fi/problemset/task/1091",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1619",
+        "name": "Restaurant Customers",
+        "url": "https://cses.fi/problemset/task/1619",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1629",
+        "name": "Movie Festival",
+        "url": "https://cses.fi/problemset/task/1629",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1640",
+        "name": "Sum of Two Values",
+        "url": "https://cses.fi/problemset/task/1640",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1643",
+        "name": "Maximum Subarray Sum",
+        "url": "https://cses.fi/problemset/task/1643",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1074",
+        "name": "Stick Lengths",
+        "url": "https://cses.fi/problemset/task/1074",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2183",
+        "name": "Missing Coin Sum",
+        "url": "https://cses.fi/problemset/task/2183",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2216",
+        "name": "Collecting Numbers",
+        "url": "https://cses.fi/problemset/task/2216",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2217",
+        "name": "Collecting Numbers II",
+        "url": "https://cses.fi/problemset/task/2217",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1141",
+        "name": "Playlist",
+        "url": "https://cses.fi/problemset/task/1141",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1073",
+        "name": "Towers",
+        "url": "https://cses.fi/problemset/task/1073",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1163",
+        "name": "Traffic Lights",
+        "url": "https://cses.fi/problemset/task/1163",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3420",
+        "name": "Distinct Values Subarrays",
+        "url": "https://cses.fi/problemset/task/3420",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3421",
+        "name": "Distinct Values Subsequences",
+        "url": "https://cses.fi/problemset/task/3421",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2162",
+        "name": "Josephus Problem I",
+        "url": "https://cses.fi/problemset/task/2162",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2163",
+        "name": "Josephus Problem II",
+        "url": "https://cses.fi/problemset/task/2163",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2168",
+        "name": "Nested Ranges Check",
+        "url": "https://cses.fi/problemset/task/2168",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2169",
+        "name": "Nested Ranges Count",
+        "url": "https://cses.fi/problemset/task/2169",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1164",
+        "name": "Room Allocation",
+        "url": "https://cses.fi/problemset/task/1164",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1620",
+        "name": "Factory Machines",
+        "url": "https://cses.fi/problemset/task/1620",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1630",
+        "name": "Tasks and Deadlines",
+        "url": "https://cses.fi/problemset/task/1630",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1631",
+        "name": "Reading Books",
+        "url": "https://cses.fi/problemset/task/1631",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1641",
+        "name": "Sum of Three Values",
+        "url": "https://cses.fi/problemset/task/1641",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1642",
+        "name": "Sum of Four Values",
+        "url": "https://cses.fi/problemset/task/1642",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1645",
+        "name": "Nearest Smaller Values",
+        "url": "https://cses.fi/problemset/task/1645",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1660",
+        "name": "Subarray Sums I",
+        "url": "https://cses.fi/problemset/task/1660",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1661",
+        "name": "Subarray Sums II",
+        "url": "https://cses.fi/problemset/task/1661",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1662",
+        "name": "Subarray Divisibility",
+        "url": "https://cses.fi/problemset/task/1662",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2428",
+        "name": "Distinct Values Subarrays II",
+        "url": "https://cses.fi/problemset/task/2428",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1085",
+        "name": "Array Division",
+        "url": "https://cses.fi/problemset/task/1085",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1632",
+        "name": "Movie Festival II",
+        "url": "https://cses.fi/problemset/task/1632",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1644",
+        "name": "Maximum Subarray Sum II",
+        "url": "https://cses.fi/problemset/task/1644",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Dynamic Programming",
+    "slug": "dynamic-programming",
+    "problems": [
+      {
+        "id": "1633",
+        "name": "Dice Combinations",
+        "url": "https://cses.fi/problemset/task/1633",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1634",
+        "name": "Minimizing Coins",
+        "url": "https://cses.fi/problemset/task/1634",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1635",
+        "name": "Coin Combinations I",
+        "url": "https://cses.fi/problemset/task/1635",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1636",
+        "name": "Coin Combinations II",
+        "url": "https://cses.fi/problemset/task/1636",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1637",
+        "name": "Removing Digits",
+        "url": "https://cses.fi/problemset/task/1637",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1638",
+        "name": "Grid Paths I",
+        "url": "https://cses.fi/problemset/task/1638",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1158",
+        "name": "Book Shop",
+        "url": "https://cses.fi/problemset/task/1158",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1746",
+        "name": "Array Description",
+        "url": "https://cses.fi/problemset/task/1746",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2413",
+        "name": "Counting Towers",
+        "url": "https://cses.fi/problemset/task/2413",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1639",
+        "name": "Edit Distance",
+        "url": "https://cses.fi/problemset/task/1639",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3403",
+        "name": "Longest Common Subsequence",
+        "url": "https://cses.fi/problemset/task/3403",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1744",
+        "name": "Rectangle Cutting",
+        "url": "https://cses.fi/problemset/task/1744",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3359",
+        "name": "Minimal Grid Path",
+        "url": "https://cses.fi/problemset/task/3359",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1745",
+        "name": "Money Sums",
+        "url": "https://cses.fi/problemset/task/1745",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1097",
+        "name": "Removal Game",
+        "url": "https://cses.fi/problemset/task/1097",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1093",
+        "name": "Two Sets II",
+        "url": "https://cses.fi/problemset/task/1093",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3314",
+        "name": "Mountain Range",
+        "url": "https://cses.fi/problemset/task/3314",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1145",
+        "name": "Increasing Subsequence",
+        "url": "https://cses.fi/problemset/task/1145",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1140",
+        "name": "Projects",
+        "url": "https://cses.fi/problemset/task/1140",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1653",
+        "name": "Elevator Rides",
+        "url": "https://cses.fi/problemset/task/1653",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2181",
+        "name": "Counting Tilings",
+        "url": "https://cses.fi/problemset/task/2181",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2220",
+        "name": "Counting Numbers",
+        "url": "https://cses.fi/problemset/task/2220",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1748",
+        "name": "Increasing Subsequence II",
+        "url": "https://cses.fi/problemset/task/1748",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Graph Algorithms",
+    "slug": "graph-algorithms",
+    "problems": [
+      {
+        "id": "1192",
+        "name": "Counting Rooms",
+        "url": "https://cses.fi/problemset/task/1192",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1193",
+        "name": "Labyrinth",
+        "url": "https://cses.fi/problemset/task/1193",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1666",
+        "name": "Building Roads",
+        "url": "https://cses.fi/problemset/task/1666",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1667",
+        "name": "Message Route",
+        "url": "https://cses.fi/problemset/task/1667",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1668",
+        "name": "Building Teams",
+        "url": "https://cses.fi/problemset/task/1668",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1669",
+        "name": "Round Trip",
+        "url": "https://cses.fi/problemset/task/1669",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1194",
+        "name": "Monsters",
+        "url": "https://cses.fi/problemset/task/1194",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1671",
+        "name": "Shortest Routes I",
+        "url": "https://cses.fi/problemset/task/1671",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1672",
+        "name": "Shortest Routes II",
+        "url": "https://cses.fi/problemset/task/1672",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1673",
+        "name": "High Score",
+        "url": "https://cses.fi/problemset/task/1673",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1195",
+        "name": "Flight Discount",
+        "url": "https://cses.fi/problemset/task/1195",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1197",
+        "name": "Cycle Finding",
+        "url": "https://cses.fi/problemset/task/1197",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1196",
+        "name": "Flight Routes",
+        "url": "https://cses.fi/problemset/task/1196",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1678",
+        "name": "Round Trip II",
+        "url": "https://cses.fi/problemset/task/1678",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1679",
+        "name": "Course Schedule",
+        "url": "https://cses.fi/problemset/task/1679",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1680",
+        "name": "Longest Flight Route",
+        "url": "https://cses.fi/problemset/task/1680",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1681",
+        "name": "Game Routes",
+        "url": "https://cses.fi/problemset/task/1681",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1202",
+        "name": "Investigation",
+        "url": "https://cses.fi/problemset/task/1202",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1750",
+        "name": "Planets Queries I",
+        "url": "https://cses.fi/problemset/task/1750",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1160",
+        "name": "Planets Queries II",
+        "url": "https://cses.fi/problemset/task/1160",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1751",
+        "name": "Planets Cycles",
+        "url": "https://cses.fi/problemset/task/1751",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1675",
+        "name": "Road Reparation",
+        "url": "https://cses.fi/problemset/task/1675",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1676",
+        "name": "Road Construction",
+        "url": "https://cses.fi/problemset/task/1676",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1682",
+        "name": "Flight Routes Check",
+        "url": "https://cses.fi/problemset/task/1682",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1683",
+        "name": "Planets and Kingdoms",
+        "url": "https://cses.fi/problemset/task/1683",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1684",
+        "name": "Giant Pizza",
+        "url": "https://cses.fi/problemset/task/1684",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1686",
+        "name": "Coin Collector",
+        "url": "https://cses.fi/problemset/task/1686",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1691",
+        "name": "Mail Delivery",
+        "url": "https://cses.fi/problemset/task/1691",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1692",
+        "name": "De Bruijn Sequence",
+        "url": "https://cses.fi/problemset/task/1692",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1693",
+        "name": "Teleporters Path",
+        "url": "https://cses.fi/problemset/task/1693",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1690",
+        "name": "Hamiltonian Flights",
+        "url": "https://cses.fi/problemset/task/1690",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1689",
+        "name": "Knight's Tour",
+        "url": "https://cses.fi/problemset/task/1689",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1694",
+        "name": "Download Speed",
+        "url": "https://cses.fi/problemset/task/1694",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1695",
+        "name": "Police Chase",
+        "url": "https://cses.fi/problemset/task/1695",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1696",
+        "name": "School Dance",
+        "url": "https://cses.fi/problemset/task/1696",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1711",
+        "name": "Distinct Routes",
+        "url": "https://cses.fi/problemset/task/1711",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Range Queries",
+    "slug": "range-queries",
+    "problems": [
+      {
+        "id": "1646",
+        "name": "Static Range Sum Queries",
+        "url": "https://cses.fi/problemset/task/1646",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1647",
+        "name": "Static Range Minimum Queries",
+        "url": "https://cses.fi/problemset/task/1647",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1648",
+        "name": "Dynamic Range Sum Queries",
+        "url": "https://cses.fi/problemset/task/1648",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1649",
+        "name": "Dynamic Range Minimum Queries",
+        "url": "https://cses.fi/problemset/task/1649",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1650",
+        "name": "Range Xor Queries",
+        "url": "https://cses.fi/problemset/task/1650",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1651",
+        "name": "Range Update Queries",
+        "url": "https://cses.fi/problemset/task/1651",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1652",
+        "name": "Forest Queries",
+        "url": "https://cses.fi/problemset/task/1652",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1143",
+        "name": "Hotel Queries",
+        "url": "https://cses.fi/problemset/task/1143",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1749",
+        "name": "List Removals",
+        "url": "https://cses.fi/problemset/task/1749",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1144",
+        "name": "Salary Queries",
+        "url": "https://cses.fi/problemset/task/1144",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2166",
+        "name": "Prefix Sum Queries",
+        "url": "https://cses.fi/problemset/task/2166",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2206",
+        "name": "Pizzeria Queries",
+        "url": "https://cses.fi/problemset/task/2206",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3304",
+        "name": "Visible Buildings Queries",
+        "url": "https://cses.fi/problemset/task/3304",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3163",
+        "name": "Range Interval Queries",
+        "url": "https://cses.fi/problemset/task/3163",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1190",
+        "name": "Subarray Sum Queries",
+        "url": "https://cses.fi/problemset/task/1190",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3226",
+        "name": "Subarray Sum Queries II",
+        "url": "https://cses.fi/problemset/task/3226",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1734",
+        "name": "Distinct Values Queries",
+        "url": "https://cses.fi/problemset/task/1734",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3356",
+        "name": "Distinct Values Queries II",
+        "url": "https://cses.fi/problemset/task/3356",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2416",
+        "name": "Increasing Array Queries",
+        "url": "https://cses.fi/problemset/task/2416",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1664",
+        "name": "Movie Festival Queries",
+        "url": "https://cses.fi/problemset/task/1664",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1739",
+        "name": "Forest Queries II",
+        "url": "https://cses.fi/problemset/task/1739",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1735",
+        "name": "Range Updates and Sums",
+        "url": "https://cses.fi/problemset/task/1735",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1736",
+        "name": "Polynomial Queries",
+        "url": "https://cses.fi/problemset/task/1736",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1737",
+        "name": "Range Queries and Copies",
+        "url": "https://cses.fi/problemset/task/1737",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2184",
+        "name": "Missing Coin Sum Queries",
+        "url": "https://cses.fi/problemset/task/2184",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Tree Algorithms",
+    "slug": "tree-algorithms",
+    "problems": [
+      {
+        "id": "1674",
+        "name": "Subordinates",
+        "url": "https://cses.fi/problemset/task/1674",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1130",
+        "name": "Tree Matching",
+        "url": "https://cses.fi/problemset/task/1130",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1131",
+        "name": "Tree Diameter",
+        "url": "https://cses.fi/problemset/task/1131",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1132",
+        "name": "Tree Distances I",
+        "url": "https://cses.fi/problemset/task/1132",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1133",
+        "name": "Tree Distances II",
+        "url": "https://cses.fi/problemset/task/1133",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1687",
+        "name": "Company Queries I",
+        "url": "https://cses.fi/problemset/task/1687",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1688",
+        "name": "Company Queries II",
+        "url": "https://cses.fi/problemset/task/1688",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1135",
+        "name": "Distance Queries",
+        "url": "https://cses.fi/problemset/task/1135",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1136",
+        "name": "Counting Paths",
+        "url": "https://cses.fi/problemset/task/1136",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1137",
+        "name": "Subtree Queries",
+        "url": "https://cses.fi/problemset/task/1137",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1138",
+        "name": "Path Queries",
+        "url": "https://cses.fi/problemset/task/1138",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2134",
+        "name": "Path Queries II",
+        "url": "https://cses.fi/problemset/task/2134",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1139",
+        "name": "Distinct Colors",
+        "url": "https://cses.fi/problemset/task/1139",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2079",
+        "name": "Finding a Centroid",
+        "url": "https://cses.fi/problemset/task/2079",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2080",
+        "name": "Fixed-Length Paths I",
+        "url": "https://cses.fi/problemset/task/2080",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2081",
+        "name": "Fixed-Length Paths II",
+        "url": "https://cses.fi/problemset/task/2081",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Mathematics",
+    "slug": "mathematics",
+    "problems": [
+      {
+        "id": "2164",
+        "name": "Josephus Queries",
+        "url": "https://cses.fi/problemset/task/2164",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1095",
+        "name": "Exponentiation",
+        "url": "https://cses.fi/problemset/task/1095",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1712",
+        "name": "Exponentiation II",
+        "url": "https://cses.fi/problemset/task/1712",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1713",
+        "name": "Counting Divisors",
+        "url": "https://cses.fi/problemset/task/1713",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1081",
+        "name": "Common Divisors",
+        "url": "https://cses.fi/problemset/task/1081",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1082",
+        "name": "Sum of Divisors",
+        "url": "https://cses.fi/problemset/task/1082",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2182",
+        "name": "Divisor Analysis",
+        "url": "https://cses.fi/problemset/task/2182",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2185",
+        "name": "Prime Multiples",
+        "url": "https://cses.fi/problemset/task/2185",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2417",
+        "name": "Counting Coprime Pairs",
+        "url": "https://cses.fi/problemset/task/2417",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3396",
+        "name": "Next Prime",
+        "url": "https://cses.fi/problemset/task/3396",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1079",
+        "name": "Binomial Coefficients",
+        "url": "https://cses.fi/problemset/task/1079",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1715",
+        "name": "Creating Strings II",
+        "url": "https://cses.fi/problemset/task/1715",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1716",
+        "name": "Distributing Apples",
+        "url": "https://cses.fi/problemset/task/1716",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1717",
+        "name": "Christmas Party",
+        "url": "https://cses.fi/problemset/task/1717",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3397",
+        "name": "Permutation Order",
+        "url": "https://cses.fi/problemset/task/3397",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3398",
+        "name": "Permutation Rounds",
+        "url": "https://cses.fi/problemset/task/3398",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2064",
+        "name": "Bracket Sequences I",
+        "url": "https://cses.fi/problemset/task/2064",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2187",
+        "name": "Bracket Sequences II",
+        "url": "https://cses.fi/problemset/task/2187",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2209",
+        "name": "Counting Necklaces",
+        "url": "https://cses.fi/problemset/task/2209",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2210",
+        "name": "Counting Grids",
+        "url": "https://cses.fi/problemset/task/2210",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1722",
+        "name": "Fibonacci Numbers",
+        "url": "https://cses.fi/problemset/task/1722",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1096",
+        "name": "Throwing Dice",
+        "url": "https://cses.fi/problemset/task/1096",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1723",
+        "name": "Graph Paths I",
+        "url": "https://cses.fi/problemset/task/1723",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1724",
+        "name": "Graph Paths II",
+        "url": "https://cses.fi/problemset/task/1724",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3154",
+        "name": "System of Linear Equations",
+        "url": "https://cses.fi/problemset/task/3154",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3355",
+        "name": "Sum of Four Squares",
+        "url": "https://cses.fi/problemset/task/3355",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3406",
+        "name": "Triangle Number Sums",
+        "url": "https://cses.fi/problemset/task/3406",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1725",
+        "name": "Dice Probability",
+        "url": "https://cses.fi/problemset/task/1725",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1726",
+        "name": "Moving Robots",
+        "url": "https://cses.fi/problemset/task/1726",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1727",
+        "name": "Candy Lottery",
+        "url": "https://cses.fi/problemset/task/1727",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1728",
+        "name": "Inversion Probability",
+        "url": "https://cses.fi/problemset/task/1728",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1729",
+        "name": "Stick Game",
+        "url": "https://cses.fi/problemset/task/1729",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1730",
+        "name": "Nim Game I",
+        "url": "https://cses.fi/problemset/task/1730",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1098",
+        "name": "Nim Game II",
+        "url": "https://cses.fi/problemset/task/1098",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1099",
+        "name": "Stair Game",
+        "url": "https://cses.fi/problemset/task/1099",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2207",
+        "name": "Grundy's Game",
+        "url": "https://cses.fi/problemset/task/2207",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2208",
+        "name": "Another Game",
+        "url": "https://cses.fi/problemset/task/2208",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "String Algorithms",
+    "slug": "string-algorithms",
+    "problems": [
+      {
+        "id": "1731",
+        "name": "Word Combinations",
+        "url": "https://cses.fi/problemset/task/1731",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1753",
+        "name": "String Matching",
+        "url": "https://cses.fi/problemset/task/1753",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1732",
+        "name": "Finding Borders",
+        "url": "https://cses.fi/problemset/task/1732",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1733",
+        "name": "Finding Periods",
+        "url": "https://cses.fi/problemset/task/1733",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1110",
+        "name": "Minimal Rotation",
+        "url": "https://cses.fi/problemset/task/1110",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1111",
+        "name": "Longest Palindrome",
+        "url": "https://cses.fi/problemset/task/1111",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3138",
+        "name": "All Palindromes",
+        "url": "https://cses.fi/problemset/task/3138",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1112",
+        "name": "Required Substring",
+        "url": "https://cses.fi/problemset/task/1112",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2420",
+        "name": "Palindrome Queries",
+        "url": "https://cses.fi/problemset/task/2420",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2102",
+        "name": "Finding Patterns",
+        "url": "https://cses.fi/problemset/task/2102",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2103",
+        "name": "Counting Patterns",
+        "url": "https://cses.fi/problemset/task/2103",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2104",
+        "name": "Pattern Positions",
+        "url": "https://cses.fi/problemset/task/2104",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2105",
+        "name": "Distinct Substrings",
+        "url": "https://cses.fi/problemset/task/2105",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1149",
+        "name": "Distinct Subsequences",
+        "url": "https://cses.fi/problemset/task/1149",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2106",
+        "name": "Repeating Substring",
+        "url": "https://cses.fi/problemset/task/2106",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2107",
+        "name": "String Functions",
+        "url": "https://cses.fi/problemset/task/2107",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3225",
+        "name": "Inverse Suffix Array",
+        "url": "https://cses.fi/problemset/task/3225",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1113",
+        "name": "String Transform",
+        "url": "https://cses.fi/problemset/task/1113",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2108",
+        "name": "Substring Order I",
+        "url": "https://cses.fi/problemset/task/2108",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2109",
+        "name": "Substring Order II",
+        "url": "https://cses.fi/problemset/task/2109",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2110",
+        "name": "Substring Distribution",
+        "url": "https://cses.fi/problemset/task/2110",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Geometry",
+    "slug": "geometry",
+    "problems": [
+      {
+        "id": "2189",
+        "name": "Point Location Test",
+        "url": "https://cses.fi/problemset/task/2189",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2190",
+        "name": "Line Segment Intersection",
+        "url": "https://cses.fi/problemset/task/2190",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2191",
+        "name": "Polygon Area",
+        "url": "https://cses.fi/problemset/task/2191",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2192",
+        "name": "Point in Polygon",
+        "url": "https://cses.fi/problemset/task/2192",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2193",
+        "name": "Polygon Lattice Points",
+        "url": "https://cses.fi/problemset/task/2193",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2194",
+        "name": "Minimum Euclidean Distance",
+        "url": "https://cses.fi/problemset/task/2194",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2195",
+        "name": "Convex Hull",
+        "url": "https://cses.fi/problemset/task/2195",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3410",
+        "name": "Maximum Manhattan Distances",
+        "url": "https://cses.fi/problemset/task/3410",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3411",
+        "name": "All Manhattan Distances",
+        "url": "https://cses.fi/problemset/task/3411",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1740",
+        "name": "Intersection Points",
+        "url": "https://cses.fi/problemset/task/1740",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3427",
+        "name": "Line Segments Trace I",
+        "url": "https://cses.fi/problemset/task/3427",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3428",
+        "name": "Line Segments Trace II",
+        "url": "https://cses.fi/problemset/task/3428",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3429",
+        "name": "Lines and Queries I",
+        "url": "https://cses.fi/problemset/task/3429",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3430",
+        "name": "Lines and Queries II",
+        "url": "https://cses.fi/problemset/task/3430",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1741",
+        "name": "Area of Rectangles",
+        "url": "https://cses.fi/problemset/task/1741",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1742",
+        "name": "Robot Path",
+        "url": "https://cses.fi/problemset/task/1742",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Advanced Techniques",
+    "slug": "advanced-techniques",
+    "problems": [
+      {
+        "id": "1628",
+        "name": "Meet in the Middle",
+        "url": "https://cses.fi/problemset/task/1628",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2136",
+        "name": "Hamming Distance",
+        "url": "https://cses.fi/problemset/task/2136",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3360",
+        "name": "Corner Subgrid Check",
+        "url": "https://cses.fi/problemset/task/3360",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2137",
+        "name": "Corner Subgrid Count",
+        "url": "https://cses.fi/problemset/task/2137",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2138",
+        "name": "Reachable Nodes",
+        "url": "https://cses.fi/problemset/task/2138",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2143",
+        "name": "Reachability Queries",
+        "url": "https://cses.fi/problemset/task/2143",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2072",
+        "name": "Cut and Paste",
+        "url": "https://cses.fi/problemset/task/2072",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2073",
+        "name": "Substring Reversals",
+        "url": "https://cses.fi/problemset/task/2073",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2074",
+        "name": "Reversals and Sums",
+        "url": "https://cses.fi/problemset/task/2074",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2076",
+        "name": "Necessary Roads",
+        "url": "https://cses.fi/problemset/task/2076",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2077",
+        "name": "Necessary Cities",
+        "url": "https://cses.fi/problemset/task/2077",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2078",
+        "name": "Eulerian Subgraphs",
+        "url": "https://cses.fi/problemset/task/2078",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2084",
+        "name": "Monster Game I",
+        "url": "https://cses.fi/problemset/task/2084",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2085",
+        "name": "Monster Game II",
+        "url": "https://cses.fi/problemset/task/2085",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2086",
+        "name": "Subarray Squares",
+        "url": "https://cses.fi/problemset/task/2086",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2087",
+        "name": "Houses and Schools",
+        "url": "https://cses.fi/problemset/task/2087",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2088",
+        "name": "Knuth Division",
+        "url": "https://cses.fi/problemset/task/2088",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2111",
+        "name": "Apples and Bananas",
+        "url": "https://cses.fi/problemset/task/2111",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2112",
+        "name": "One Bit Positions",
+        "url": "https://cses.fi/problemset/task/2112",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2113",
+        "name": "Signal Processing",
+        "url": "https://cses.fi/problemset/task/2113",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2101",
+        "name": "New Roads Queries",
+        "url": "https://cses.fi/problemset/task/2101",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2133",
+        "name": "Dynamic Connectivity",
+        "url": "https://cses.fi/problemset/task/2133",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2121",
+        "name": "Parcel Delivery",
+        "url": "https://cses.fi/problemset/task/2121",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2129",
+        "name": "Task Assignment",
+        "url": "https://cses.fi/problemset/task/2129",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2130",
+        "name": "Distinct Routes II",
+        "url": "https://cses.fi/problemset/task/2130",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Sliding Window Problems",
+    "slug": "sliding-window-problems",
+    "problems": [
+      {
+        "id": "3220",
+        "name": "Sliding Window Sum",
+        "url": "https://cses.fi/problemset/task/3220",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3221",
+        "name": "Sliding Window Minimum",
+        "url": "https://cses.fi/problemset/task/3221",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3426",
+        "name": "Sliding Window Xor",
+        "url": "https://cses.fi/problemset/task/3426",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3405",
+        "name": "Sliding Window Or",
+        "url": "https://cses.fi/problemset/task/3405",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3222",
+        "name": "Sliding Window Distinct Values",
+        "url": "https://cses.fi/problemset/task/3222",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3224",
+        "name": "Sliding Window Mode",
+        "url": "https://cses.fi/problemset/task/3224",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3219",
+        "name": "Sliding Window Mex",
+        "url": "https://cses.fi/problemset/task/3219",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1076",
+        "name": "Sliding Window Median",
+        "url": "https://cses.fi/problemset/task/1076",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1077",
+        "name": "Sliding Window Cost",
+        "url": "https://cses.fi/problemset/task/1077",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3223",
+        "name": "Sliding Window Inversions",
+        "url": "https://cses.fi/problemset/task/3223",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3227",
+        "name": "Sliding Window Advertisement",
+        "url": "https://cses.fi/problemset/task/3227",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Interactive Problems",
+    "slug": "interactive-problems",
+    "problems": [
+      {
+        "id": "3112",
+        "name": "Hidden Integer",
+        "url": "https://cses.fi/problemset/task/3112",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3139",
+        "name": "Hidden Permutation",
+        "url": "https://cses.fi/problemset/task/3139",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3305",
+        "name": "K-th Highest Score",
+        "url": "https://cses.fi/problemset/task/3305",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3228",
+        "name": "Permuted Binary Strings",
+        "url": "https://cses.fi/problemset/task/3228",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3273",
+        "name": "Colored Chairs",
+        "url": "https://cses.fi/problemset/task/3273",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3140",
+        "name": "Inversion Sorting",
+        "url": "https://cses.fi/problemset/task/3140",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Bitwise Operations",
+    "slug": "bitwise-operations",
+    "problems": [
+      {
+        "id": "1146",
+        "name": "Counting Bits",
+        "url": "https://cses.fi/problemset/task/1146",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1655",
+        "name": "Maximum Xor Subarray",
+        "url": "https://cses.fi/problemset/task/1655",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3191",
+        "name": "Maximum Xor Subset",
+        "url": "https://cses.fi/problemset/task/3191",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3211",
+        "name": "Number of Subset Xors",
+        "url": "https://cses.fi/problemset/task/3211",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3192",
+        "name": "K Subset Xors",
+        "url": "https://cses.fi/problemset/task/3192",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3233",
+        "name": "All Subarray Xors",
+        "url": "https://cses.fi/problemset/task/3233",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2419",
+        "name": "Xor Pyramid Peak",
+        "url": "https://cses.fi/problemset/task/2419",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3194",
+        "name": "Xor Pyramid Diagonal",
+        "url": "https://cses.fi/problemset/task/3194",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3195",
+        "name": "Xor Pyramid Row",
+        "url": "https://cses.fi/problemset/task/3195",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1654",
+        "name": "SOS Bit Problem",
+        "url": "https://cses.fi/problemset/task/1654",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3141",
+        "name": "And Subset Count",
+        "url": "https://cses.fi/problemset/task/3141",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Construction Problems",
+    "slug": "construction-problems",
+    "problems": [
+      {
+        "id": "2214",
+        "name": "Inverse Inversions",
+        "url": "https://cses.fi/problemset/task/2214",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2215",
+        "name": "Monotone Subsequences",
+        "url": "https://cses.fi/problemset/task/2215",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3422",
+        "name": "Third Permutation",
+        "url": "https://cses.fi/problemset/task/3422",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3423",
+        "name": "Permutation Prime Sums",
+        "url": "https://cses.fi/problemset/task/3423",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1697",
+        "name": "Chess Tournament",
+        "url": "https://cses.fi/problemset/task/1697",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3424",
+        "name": "Distinct Sums Grid",
+        "url": "https://cses.fi/problemset/task/3424",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2423",
+        "name": "Filling Trominos",
+        "url": "https://cses.fi/problemset/task/2423",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2418",
+        "name": "Grid Path Construction",
+        "url": "https://cses.fi/problemset/task/2418",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Advanced Graph Problems",
+    "slug": "advanced-graph-problems",
+    "problems": [
+      {
+        "id": "3303",
+        "name": "Nearest Shops",
+        "url": "https://cses.fi/problemset/task/3303",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1134",
+        "name": "Prüfer Code",
+        "url": "https://cses.fi/problemset/task/1134",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1702",
+        "name": "Tree Traversals",
+        "url": "https://cses.fi/problemset/task/1702",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1757",
+        "name": "Course Schedule II",
+        "url": "https://cses.fi/problemset/task/1757",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1756",
+        "name": "Acyclic Graph Edges",
+        "url": "https://cses.fi/problemset/task/1756",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2177",
+        "name": "Strongly Connected Edges",
+        "url": "https://cses.fi/problemset/task/2177",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2179",
+        "name": "Even Outdegree Edges",
+        "url": "https://cses.fi/problemset/task/2179",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1707",
+        "name": "Graph Girth",
+        "url": "https://cses.fi/problemset/task/1707",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3357",
+        "name": "Fixed Length Walk Queries",
+        "url": "https://cses.fi/problemset/task/3357",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3111",
+        "name": "Transfer Speeds Sum",
+        "url": "https://cses.fi/problemset/task/3111",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3407",
+        "name": "MST Edge Check",
+        "url": "https://cses.fi/problemset/task/3407",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3408",
+        "name": "MST Edge Set Check",
+        "url": "https://cses.fi/problemset/task/3408",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3409",
+        "name": "MST Edge Cost",
+        "url": "https://cses.fi/problemset/task/3409",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1677",
+        "name": "Network Breakdown",
+        "url": "https://cses.fi/problemset/task/1677",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3114",
+        "name": "Tree Coin Collecting I",
+        "url": "https://cses.fi/problemset/task/3114",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3149",
+        "name": "Tree Coin Collecting II",
+        "url": "https://cses.fi/problemset/task/3149",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1700",
+        "name": "Tree Isomorphism I",
+        "url": "https://cses.fi/problemset/task/1700",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1701",
+        "name": "Tree Isomorphism II",
+        "url": "https://cses.fi/problemset/task/1701",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1699",
+        "name": "Flight Route Requests",
+        "url": "https://cses.fi/problemset/task/1699",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1703",
+        "name": "Critical Cities",
+        "url": "https://cses.fi/problemset/task/1703",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1203",
+        "name": "Visiting Cities",
+        "url": "https://cses.fi/problemset/task/1203",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3308",
+        "name": "Graph Coloring",
+        "url": "https://cses.fi/problemset/task/3308",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3158",
+        "name": "Bus Companies",
+        "url": "https://cses.fi/problemset/task/3158",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3358",
+        "name": "Split into Two Paths",
+        "url": "https://cses.fi/problemset/task/3358",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1704",
+        "name": "Network Renovation",
+        "url": "https://cses.fi/problemset/task/1704",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1705",
+        "name": "Forbidden Cities",
+        "url": "https://cses.fi/problemset/task/1705",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1752",
+        "name": "Creating Offices",
+        "url": "https://cses.fi/problemset/task/1752",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1685",
+        "name": "New Flight Routes",
+        "url": "https://cses.fi/problemset/task/1685",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Counting Problems",
+    "slug": "counting-problems",
+    "problems": [
+      {
+        "id": "3413",
+        "name": "Filled Subgrid Count I",
+        "url": "https://cses.fi/problemset/task/3413",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3414",
+        "name": "Filled Subgrid Count II",
+        "url": "https://cses.fi/problemset/task/3414",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3415",
+        "name": "All Letter Subgrid Count I",
+        "url": "https://cses.fi/problemset/task/3415",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3416",
+        "name": "All Letter Subgrid Count II",
+        "url": "https://cses.fi/problemset/task/3416",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3417",
+        "name": "Border Subgrid Count I",
+        "url": "https://cses.fi/problemset/task/3417",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3418",
+        "name": "Border Subgrid Count II",
+        "url": "https://cses.fi/problemset/task/3418",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3400",
+        "name": "Raab Game II",
+        "url": "https://cses.fi/problemset/task/3400",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1080",
+        "name": "Empty String",
+        "url": "https://cses.fi/problemset/task/1080",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2229",
+        "name": "Permutation Inversions",
+        "url": "https://cses.fi/problemset/task/2229",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2176",
+        "name": "Counting Bishops",
+        "url": "https://cses.fi/problemset/task/2176",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2228",
+        "name": "Counting Sequences",
+        "url": "https://cses.fi/problemset/task/2228",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1078",
+        "name": "Grid Paths II",
+        "url": "https://cses.fi/problemset/task/1078",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1075",
+        "name": "Counting Permutations",
+        "url": "https://cses.fi/problemset/task/1075",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2429",
+        "name": "Grid Completion",
+        "url": "https://cses.fi/problemset/task/2429",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2421",
+        "name": "Counting Reorders",
+        "url": "https://cses.fi/problemset/task/2421",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3232",
+        "name": "Tournament Graph Distribution",
+        "url": "https://cses.fi/problemset/task/3232",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3157",
+        "name": "Collecting Numbers Distribution",
+        "url": "https://cses.fi/problemset/task/3157",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2415",
+        "name": "Functional Graph Distribution",
+        "url": "https://cses.fi/problemset/task/2415",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Additional Problems I",
+    "slug": "additional-problems-i",
+    "problems": [
+      {
+        "id": "1087",
+        "name": "Shortest Subsequence",
+        "url": "https://cses.fi/problemset/task/1087",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3150",
+        "name": "Distinct Values Sum",
+        "url": "https://cses.fi/problemset/task/3150",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3190",
+        "name": "Distinct Values Splits",
+        "url": "https://cses.fi/problemset/task/3190",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1670",
+        "name": "Swap Game",
+        "url": "https://cses.fi/problemset/task/1670",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3175",
+        "name": "Beautiful Permutation II",
+        "url": "https://cses.fi/problemset/task/3175",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2422",
+        "name": "Multiplication Table",
+        "url": "https://cses.fi/problemset/task/2422",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3151",
+        "name": "Bubble Sort Rounds I",
+        "url": "https://cses.fi/problemset/task/3151",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3152",
+        "name": "Bubble Sort Rounds II",
+        "url": "https://cses.fi/problemset/task/3152",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3306",
+        "name": "Nearest Campsites I",
+        "url": "https://cses.fi/problemset/task/3306",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3307",
+        "name": "Nearest Campsites II",
+        "url": "https://cses.fi/problemset/task/3307",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1142",
+        "name": "Advertisement",
+        "url": "https://cses.fi/problemset/task/1142",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2186",
+        "name": "Special Substrings",
+        "url": "https://cses.fi/problemset/task/2186",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3169",
+        "name": "Counting LCM Arrays",
+        "url": "https://cses.fi/problemset/task/3169",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3193",
+        "name": "Square Subsets",
+        "url": "https://cses.fi/problemset/task/3193",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3294",
+        "name": "Subarray Sum Constraints",
+        "url": "https://cses.fi/problemset/task/3294",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3213",
+        "name": "Water Containers Moves",
+        "url": "https://cses.fi/problemset/task/3213",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3214",
+        "name": "Water Containers Queries",
+        "url": "https://cses.fi/problemset/task/3214",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2425",
+        "name": "Stack Weights",
+        "url": "https://cses.fi/problemset/task/2425",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3301",
+        "name": "Maximum Average Subarrays",
+        "url": "https://cses.fi/problemset/task/3301",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3302",
+        "name": "Subsets with Fixed Average",
+        "url": "https://cses.fi/problemset/task/3302",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3361",
+        "name": "Two Array Average",
+        "url": "https://cses.fi/problemset/task/3361",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1747",
+        "name": "Pyramid Array",
+        "url": "https://cses.fi/problemset/task/1747",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3404",
+        "name": "Permutation Subsequence",
+        "url": "https://cses.fi/problemset/task/3404",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1188",
+        "name": "Bit Inversions",
+        "url": "https://cses.fi/problemset/task/1188",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1086",
+        "name": "Writing Numbers",
+        "url": "https://cses.fi/problemset/task/1086",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2427",
+        "name": "Letter Pair Move Game",
+        "url": "https://cses.fi/problemset/task/2427",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1147",
+        "name": "Maximum Building I",
+        "url": "https://cses.fi/problemset/task/1147",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1162",
+        "name": "Sorting Methods",
+        "url": "https://cses.fi/problemset/task/1162",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1191",
+        "name": "Cyclic Array",
+        "url": "https://cses.fi/problemset/task/1191",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2414",
+        "name": "List of Sums",
+        "url": "https://cses.fi/problemset/task/2414",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "section": "Additional Problems II",
+    "slug": "additional-problems-ii",
+    "problems": [
+      {
+        "id": "3215",
+        "name": "Bouncing Ball Steps",
+        "url": "https://cses.fi/problemset/task/3215",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3216",
+        "name": "Bouncing Ball Cycle",
+        "url": "https://cses.fi/problemset/task/3216",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3218",
+        "name": "Knight Moves Queries",
+        "url": "https://cses.fi/problemset/task/3218",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3108",
+        "name": "K Subset Sums I",
+        "url": "https://cses.fi/problemset/task/3108",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "3109",
+        "name": "K Subset Sums II",
+        "url": "https://cses.fi/problemset/task/3109",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2132",
+        "name": "Increasing Array II",
+        "url": "https://cses.fi/problemset/task/2132",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1189",
+        "name": "Food Division",
+        "url": "https://cses.fi/problemset/task/1189",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1698",
+        "name": "Swap Round Sorting",
+        "url": "https://cses.fi/problemset/task/1698",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "2430",
+        "name": "Binary Subsequences",
+        "url": "https://cses.fi/problemset/task/2430",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1706",
+        "name": "School Excursion",
+        "url": "https://cses.fi/problemset/task/1706",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "1709",
+        "name": "Coin Grid",
+        "url": "https://cses.fi/problemset/task/1709",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3312",
+        "name": "Grid Coloring II",
+        "url": "https://cses.fi/problemset/task/3312",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2426",
+        "name": "Programmers and Artists",
+        "url": "https://cses.fi/problemset/task/2426",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2174",
+        "name": "Removing Digits II",
+        "url": "https://cses.fi/problemset/task/2174",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2180",
+        "name": "Coin Arrangement",
+        "url": "https://cses.fi/problemset/task/2180",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "3159",
+        "name": "Replace with Difference",
+        "url": "https://cses.fi/problemset/task/3159",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2432",
+        "name": "Grid Puzzle I",
+        "url": "https://cses.fi/problemset/task/2432",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2131",
+        "name": "Grid Puzzle II",
+        "url": "https://cses.fi/problemset/task/2131",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2115",
+        "name": "Bit Substrings",
+        "url": "https://cses.fi/problemset/task/2115",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "2075",
+        "name": "Reversal Sorting",
+        "url": "https://cses.fi/problemset/task/2075",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "1159",
+        "name": "Book Shop II",
+        "url": "https://cses.fi/problemset/task/1159",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3161",
+        "name": "GCD Subsets",
+        "url": "https://cses.fi/problemset/task/3161",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3402",
+        "name": "Minimum Cost Pairs",
+        "url": "https://cses.fi/problemset/task/3402",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3425",
+        "name": "Same Sum Subsets",
+        "url": "https://cses.fi/problemset/task/3425",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1157",
+        "name": "Mex Grid Queries",
+        "url": "https://cses.fi/problemset/task/1157",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1148",
+        "name": "Maximum Building II",
+        "url": "https://cses.fi/problemset/task/1148",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1161",
+        "name": "Stick Divisions",
+        "url": "https://cses.fi/problemset/task/1161",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "3401",
+        "name": "Stick Difference",
+        "url": "https://cses.fi/problemset/task/3401",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "1665",
+        "name": "Coding Company",
+        "url": "https://cses.fi/problemset/task/1665",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "2402",
+        "name": "Two Stacks Sorting",
+        "url": "https://cses.fi/problemset/task/2402",
+        "difficulty": "Hard"
+      }
+    ]
+  }
+]
