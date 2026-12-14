@@ -1,0 +1,97 @@
+rules_version = '2';
+
+// Deploy with: npx firebase-tools deploy --only firestore:rules --project <your-project-id>
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validHandleLower(h) {
+      return h is string && h.matches('^[a-z0-9_.-]{3,24}$');
+    }
+
+    // ---------- users/{uid} ----------
+    function validUser(d) {
+      return d.keys().hasOnly(['handle', 'handleLower', 'cfRating', 'cfRank', 'cfAvatar',
+                               'verified', 'theme', 'createdAt'])
+        && d.keys().hasAll(['handle', 'handleLower', 'verified', 'theme', 'createdAt'])
+        && d.handle is string
+        && d.handle.matches('^[A-Za-z0-9_.-]{3,24}$')
+        && d.handleLower == d.handle.lower()
+        && (!('cfRating' in d) || d.cfRating == null || d.cfRating is int)
+        && (!('cfRank' in d) || d.cfRank == null || (d.cfRank is string && d.cfRank.size() <= 40))
+        && (!('cfAvatar' in d) || d.cfAvatar == null
+            || (d.cfAvatar is string && d.cfAvatar.size() <= 500))
+        && d.verified is bool
+        && d.theme in ['light', 'dark']
+        && d.createdAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      // The user doc must be created together with its handles/{handleLower} claim
+      // (same batch), so every account owns exactly one handle.
+      allow create: if isOwner(uid)
+        && validUser(request.resource.data)
+        && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.handleLower))
+             .data.uid == uid;
+
+      // The handle itself is immutable (only its capitalisation may be refreshed from CF).
+      allow update: if isOwner(uid)
+        && validUser(request.resource.data)
+        && request.resource.data.handleLower == resource.data.handleLower
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if isOwner(uid);
+
+      // ---------- users/{uid}/progress/{problemId} ----------
+      match /progress/{problemId} {
+        function validProgress(d) {
+          return d.keys().hasOnly(['solved', 'solvedAt', 'starred', 'note', 'updatedAt'])
+            && d.keys().hasAll(['solved', 'solvedAt', 'starred', 'note', 'updatedAt'])
+            && d.solved is bool
+            && (d.solvedAt == null || d.solvedAt is timestamp)
+            && (d.solved || d.solvedAt == null)
+            && d.starred is bool
+            && d.note is string
+            && d.note.size() < 500
+            && d.updatedAt == request.time; // must be serverTimestamp()
+        }
+
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && problemId.matches('^[0-9]{1,6}$')
+          && validProgress(request.resource.data);
+      }
+    }
+
+    // ---------- handles/{handleLower} ----------
+    // One account per Codeforces handle.
+    match /handles/{h} {
+      allow read: if signedIn();
+
+      // `create` only fires when the doc does not exist yet.
+      allow create: if signedIn()
+        && validHandleLower(h)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+             .data.handleLower == h;
+
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Everything else is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
