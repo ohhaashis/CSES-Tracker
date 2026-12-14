@@ -17,3 +17,9 @@ coverage
 .claude/
 CLAUDE.md
 CLAUDE.local.md
+
+# Firebase service-account keys (server secrets, never committed)
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+*.b64

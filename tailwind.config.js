@@ -35,6 +35,10 @@ export default {
         // as hex values applied inline, so they don't depend on CSS variables.
       },
       keyframes: {
+        'ping-soft': {
+          '0%': { transform: 'scale(1)', opacity: '0.6' },
+          '70%, 100%': { transform: 'scale(2.2)', opacity: '0' },
+        },
         pop: {
           '0%': { transform: 'scale(0.8)' },
           '60%': { transform: 'scale(1.12)' },
@@ -48,6 +52,7 @@ export default {
         },
       },
       animation: {
+        'ping-soft': 'ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite',
         pop: 'pop 180ms ease-out',
         'flame-pop': 'flame-pop 600ms ease-out',
       },

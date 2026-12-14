@@ -9,6 +9,8 @@ const config: FirebaseOptions = {
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  // Realtime Database (live "online" presence). Optional: without it the counter stays hidden.
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL || undefined,
 };
 
 /** False when the VITE_FIREBASE_* env vars are missing (e.g. no .env yet). */

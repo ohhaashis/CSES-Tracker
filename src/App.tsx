@@ -10,7 +10,9 @@ import { AuthProvider } from './context/AuthContext';
 import { ProgressProvider } from './context/ProgressContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
+import { useEffect } from 'react';
 import { isFirebaseConfigured } from './lib/firebase';
+import { startLiveStats } from './lib/liveStats';
 import { DashboardPage } from './pages/DashboardPage';
 import { LinkHandlePage } from './pages/LinkHandlePage';
 import { LoginPage } from './pages/LoginPage';
@@ -36,6 +38,10 @@ function ConfigMissing() {
 }
 
 export default function App() {
+  // Presence + user count run once per page load, for every visitor and route.
+  useEffect(() => {
+    if (isFirebaseConfigured) startLiveStats();
+  }, []);
   if (!isFirebaseConfigured) return <ConfigMissing />;
 
   return (

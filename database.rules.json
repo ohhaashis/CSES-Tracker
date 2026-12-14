@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "presence": {
+      ".read": true,
+      "$sid": {
+        ".write": "(!data.exists() && newData.child('online').exists() && !root.child('presenceOwners').child($sid).exists() && newData.parent().parent().child('presenceOwners').child($sid).exists()) || (data.child('online').exists() && newData.child('closed').isString() && root.child('presenceOwners').child($sid).child(newData.child('closed').val()).exists()) || (data.exists() && !newData.exists() && root.child('presenceOwners').child($sid).exists() && !newData.parent().parent().child('presenceOwners').child($sid).exists()) || (data.exists() && !newData.exists() && (data.child('closed').exists() || data.child('ts').val() < now - 7200000))",
+        ".validate": "$sid.matches(/^[A-Za-z0-9_-]{20}$/) && ((newData.hasChildren(['online', 'ts']) && !newData.hasChild('closed')) || (newData.hasChild('closed') && !newData.hasChild('online') && !newData.hasChild('ts')))",
+        "online": {
+          ".validate": "newData.isBoolean() && newData.val() === true"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "closed": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{32}$/)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "presenceOwners": {
+      "$sid": {
+        "$secret": {
+          ".write": "(!data.exists() && !root.child('presenceOwners').child($sid).exists() && !root.child('presence').child($sid).exists() && newData.parent().parent().parent().child('presence').child($sid).exists()) || (data.exists() && !newData.exists())",
+          ".validate": "$secret.matches(/^[A-Za-z0-9_-]{32}$/) && newData.isBoolean() && newData.val() === true"
+        }
+      }
+    }
+  }
+}

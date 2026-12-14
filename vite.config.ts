@@ -1,7 +1,7 @@
 /// <reference types="vitest" />
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
@@ -51,21 +51,28 @@ function devApi(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), devApi()],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          react: ['react', 'react-dom', 'react-router-dom'],
-          firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+/** Server-only secrets the dev API needs (never exposed to the browser: no VITE_ prefix). */
+const SERVER_ENV = ['FIREBASE_SERVICE_ACCOUNT'];
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  for (const key of SERVER_ENV) if (env[key] && !process.env[key]) process.env[key] = env[key];
+  return {
+    plugins: [react(), devApi()],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            react: ['react', 'react-dom', 'react-router-dom'],
+            firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+          },
         },
       },
     },
-  },
-  test: {
-    environment: 'node',
-    include: ['src/**/*.test.ts'],
-    env: { TZ: 'America/New_York' },
-  },
+    test: {
+      environment: 'node',
+      include: ['src/**/*.test.ts'],
+      env: { TZ: 'America/New_York' },
+    },
+  };
 });

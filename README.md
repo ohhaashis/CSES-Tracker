@@ -16,6 +16,7 @@ _Coming soon._ Add images to `docs/` and reference them here, e.g. `![Dashboard]
 - **Sheet**: all 18 CSES sections (400 problems) as accordions, with search (press `/`), status and difficulty filters, Up next, Random, expand/collapse all, ★ revision stars, per-problem notes and a **zen mode** that hides everything but the list. Deep links like `/sheet#graph-algorithms` and `/sheet#problem-1068` work.
 - **Public profile** at `/u/<handle>`: a read-only page with your rank, solved counts, streaks, heatmap and topic progress. Anyone can view it without logging in. It's on by default, and you can turn it off on the Profile page. It never includes your email or notes.
 - **Optimistic updates**: ticks show instantly and roll back with a toast if the write fails.
+- **Live footer counter**: "● 7 online · 128 coders tracking CSES". Online uses Realtime Database presence with anonymous random session ids (no uid, email or handle). The coder count comes from a server-side Firestore `count()` over `handles`.
 - **Light/dark theme**, saved per user.
 - Responsive, keyboard-accessible, visible focus rings.
 
@@ -28,6 +29,7 @@ api/                 Vercel serverless functions (Codeforces proxy)
   cf-user.ts         GET /api/cf-user?handle=      -> { handle, rating, rank, avatar }
   cf-verify.ts       GET /api/cf-verify?handle=&since=  -> { verified }
   cf-rating.ts       GET /api/cf-rating?handle=    -> { handle, changes[] } (cached 1 h)
+  stats.ts           GET /api/stats                -> { users } (firebase-admin count(), cached 5 min)
 scripts/
   fetch-cses.mjs     One-off scraper that writes src/data/problems.json
 src/
@@ -64,9 +66,13 @@ VITE_FIREBASE_PROJECT_ID=...
 VITE_FIREBASE_STORAGE_BUCKET=...
 VITE_FIREBASE_MESSAGING_SENDER_ID=...
 VITE_FIREBASE_APP_ID=...
+VITE_FIREBASE_DATABASE_URL=https://<project>-default-rtdb.<region>.firebasedatabase.app
+FIREBASE_SERVICE_ACCOUNT=<base64 of the service-account JSON>
 ```
 
 The Firebase web config isn't secret; the Firestore rules protect your data. `.env` is still gitignored.
+
+`FIREBASE_SERVICE_ACCOUNT` **is** a secret. It's only read by `api/stats.ts` on the server (no `VITE_` prefix, so it's never bundled). Create it under Project settings → Service accounts → Generate new private key, then run `base64 -w0 key.json`. Keep the JSON file out of the repo; `.gitignore` covers the usual key file names. On Vercel, add it as a **sensitive** variable for Production and Preview.
 
 ### 3. Deploy the Firestore security rules
 
@@ -75,6 +81,7 @@ The database is in production mode, so **nothing works until the rules are deplo
 ```bash
 npx firebase-tools login
 npx firebase-tools deploy --only firestore:rules
+npx firebase-tools deploy --only database   # Realtime Database presence rules
 ```
 
 (`.firebaserc` sets the default project; add `--project <id>` to target a different one.)
