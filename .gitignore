@@ -12,3 +12,8 @@ coverage
 .vercel
 .env*
 !.env.example
+
+# Local AI-tool files (never committed)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
