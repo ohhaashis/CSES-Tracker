@@ -18,7 +18,7 @@ export default tseslint.config(
         'warn',
         {
           allowConstantExport: true,
-          allowExportNames: ['useAuth', 'useProgress', 'useTheme', 'useToast', 'useStats'],
+          allowExportNames: ['useAuth', 'useProgress', 'useTheme', 'useToast', 'useStats', 'useZen'],
         },
       ],
       '@typescript-eslint/no-explicit-any': 'error',

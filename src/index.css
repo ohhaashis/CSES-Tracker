@@ -23,6 +23,18 @@
     --accent-solid: 79 70 229;
     --accent-solid-hover: 67 56 202;
     --accent-soft: 238 242 255;
+    --success: 4 120 87;
+    --success-solid: 5 150 105;
+    --success-soft: 236 253 245;
+    --easy: 5 150 105;
+    --medium: 217 119 6;
+    --hard: 220 38 38;
+    --flame: 234 88 12;
+    --heat-0: 235 237 240;
+    --heat-1: 155 233 168;
+    --heat-2: 64 196 99;
+    --heat-3: 48 161 78;
+    --heat-4: 33 110 57;
     color-scheme: light;
   }
 
@@ -40,6 +52,18 @@
     --accent-solid: 79 70 229;
     --accent-solid-hover: 67 56 202;
     --accent-soft: 30 33 70;
+    --success: 52 211 153;
+    --success-solid: 5 150 105;
+    --success-soft: 17 38 46;
+    --easy: 52 211 153;
+    --medium: 251 191 36;
+    --hard: 248 113 113;
+    --flame: 251 146 60;
+    --heat-0: 31 41 55;
+    --heat-1: 14 68 41;
+    --heat-2: 0 109 50;
+    --heat-3: 38 166 65;
+    --heat-4: 57 211 83;
     color-scheme: dark;
   }
 
@@ -96,6 +120,9 @@
   }
   .muted {
     @apply text-muted;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-surface-2 px-1 font-sans text-[11px] font-medium text-muted;
   }
   .link {
     @apply font-medium text-accent hover:underline;

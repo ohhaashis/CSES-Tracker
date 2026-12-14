@@ -4,7 +4,10 @@ import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { auth } from '../lib/firebase';
-import { Avatar, CfHandle } from './ui';
+import { useProgress, useStats } from '../context/ProgressContext';
+import { formatRank } from '../lib/cf';
+import { StreakFlame } from './StatsCards';
+import { Avatar, CfHandle, Tooltip } from './ui';
 
 const LINKS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -37,6 +40,35 @@ export function ThemeToggle() {
   );
 }
 
+/** LeetCode-style streak counter: lit flame only if something was solved today. */
+function StreakPill() {
+  const { status } = useProgress();
+  const { streaks, streakState } = useStats();
+  if (status !== 'ready') return null;
+  const label =
+    streakState === 'active'
+      ? `${streaks.current}-day streak. Solved today!`
+      : streakState === 'pending'
+        ? `${streaks.current}-day streak. Solve one today to keep it`
+        : 'No streak yet. Solve a problem today';
+  return (
+    <Tooltip side="bottom" label={label}>
+      <Link
+        to="/"
+        aria-label={label}
+        className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold tabular-nums transition-colors duration-150 ${
+          streakState === 'active'
+            ? 'bg-flame/10 text-fg hover:bg-flame/15'
+            : 'bg-surface-2 text-fg-soft hover:text-fg'
+        }`}
+      >
+        <StreakFlame state={streakState} className="h-4 w-4" />
+        {streaks.current}
+      </Link>
+    </Tooltip>
+  );
+}
+
 export function Navbar() {
   const { profile } = useAuth();
 
@@ -57,9 +89,9 @@ export function Navbar() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'bg-surface-2 text-fg'
+                    ? 'bg-surface-2 text-fg after:absolute after:inset-x-2.5 after:-bottom-[11px] after:h-0.5 after:rounded-full after:bg-accent'
                     : 'text-fg-soft hover:bg-surface-2 hover:text-fg'
                 }`
               }
@@ -71,20 +103,31 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <StreakPill />
           {profile && (
-            <Link
-              to="/profile"
-              className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-surface-2"
-              title={`${profile.handle} on Codeforces`}
+            <Tooltip
+              side="bottom"
+              align="end"
+              label={`${formatRank(profile.cfRank)} · ${
+                profile.cfRating !== null ? `Rating ${profile.cfRating}` : 'Unrated'
+              }`}
             >
-              <Avatar src={profile.cfAvatar} name={profile.handle} size={28} />
-              <CfHandle
-                handle={profile.handle}
-                rank={profile.cfRank}
-                verified={profile.verified}
-                className="hidden text-sm sm:inline-flex"
-              />
-            </Link>
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-surface-2"
+                aria-label={`Your profile: ${profile.handle}, ${formatRank(profile.cfRank)}, ${
+                  profile.cfRating !== null ? `rating ${profile.cfRating}` : 'unrated'
+                }`}
+              >
+                <Avatar src={profile.cfAvatar} name={profile.handle} size={28} />
+                <CfHandle
+                  handle={profile.handle}
+                  rank={profile.cfRank}
+                  verified={profile.verified}
+                  className="hidden text-sm sm:inline-flex"
+                />
+              </Link>
+            </Tooltip>
           )}
           <ThemeToggle />
           <button

@@ -11,8 +11,10 @@ import { useTheme } from '../context/ThemeContext';
 import { fetchCfUser, formatRank, HANDLE_RE, rankColorClass, type CfUser } from '../lib/cf';
 import { auth, db } from '../lib/firebase';
 import { errorMessage, isCode } from '../lib/errors';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function LinkHandlePage() {
+  useDocumentTitle('Link your handle');
   const { user } = useAuth();
   const { theme } = useTheme();
   const [input, setInput] = useState('');

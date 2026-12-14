@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, Loader2 } from 'lucide-react';
+import { AlertTriangle, BadgeCheck, Loader2, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Difficulty } from '../lib/stats';
 import { rankColorClass } from '../lib/cf';
@@ -42,10 +42,119 @@ export function ProgressBar({
       className={`w-full overflow-hidden rounded-full bg-line ${className}`}
     >
       <div
-        className="h-full rounded-full bg-accent transition-[width] duration-150"
+        className={`h-full rounded-full transition-[width] duration-200 ${
+          max > 0 && value >= max ? 'bg-success-solid' : 'bg-accent'
+        }`}
         style={{ width: `${pct}%` }}
       />
     </div>
+  );
+}
+
+export interface BarSegment {
+  value: number;
+  className: string;
+  label: string;
+}
+
+/** One bar split into colored segments (e.g. Easy / Medium / Hard solved). */
+export function SegmentedBar({
+  segments,
+  max,
+  className = 'h-2.5',
+  label,
+}: {
+  segments: BarSegment[];
+  max: number;
+  className?: string;
+  label: string;
+}) {
+  const total = segments.reduce((n, s) => n + s.value, 0);
+  return (
+    <div
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-valuenow={total}
+      aria-label={label}
+      className={`flex w-full gap-0.5 overflow-hidden rounded-full bg-line ${className}`}
+    >
+      {segments.map((s) =>
+        s.value > 0 ? (
+          <div
+            key={s.label}
+            title={`${s.label}: ${s.value}`}
+            className={`h-full transition-[width] duration-200 first:rounded-l-full last:rounded-r-full ${s.className}`}
+            style={{ width: `${(s.value / Math.max(1, max)) * 100}%` }}
+          />
+        ) : null,
+      )}
+    </div>
+  );
+}
+
+/**
+ * Hover/focus tooltip. Purely visual (aria-hidden): the trigger must carry its
+ * own accessible name, e.g. aria-label.
+ */
+export function Tooltip({
+  label,
+  children,
+  side = 'top',
+  align = 'center',
+  className = '',
+}: {
+  label: ReactNode;
+  children: ReactNode;
+  side?: 'top' | 'bottom';
+  align?: 'center' | 'start' | 'end';
+  className?: string;
+}) {
+  const pos = side === 'top' ? 'bottom-full mb-1.5' : 'top-full mt-1.5';
+  const x =
+    align === 'center' ? 'left-1/2 -translate-x-1/2' : align === 'start' ? 'left-0' : 'right-0';
+  return (
+    <span className={`group/tt relative inline-flex ${className}`}>
+      {children}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute z-40 whitespace-nowrap rounded-md bg-fg px-2 py-1 text-xs font-medium text-surface opacity-0 shadow-md transition-opacity duration-150 group-hover/tt:opacity-100 group-has-[:focus-visible]/tt:opacity-100 ${pos} ${x}`}
+      >
+        {label}
+      </span>
+    </span>
+  );
+}
+
+export function IconButton({
+  label,
+  icon: Icon,
+  onClick,
+  pressed,
+  side = 'top',
+  align = 'center',
+  className = '',
+}: {
+  label: string;
+  icon: LucideIcon;
+  onClick: () => void;
+  pressed?: boolean;
+  side?: 'top' | 'bottom';
+  align?: 'center' | 'start' | 'end';
+  className?: string;
+}) {
+  return (
+    <Tooltip label={label} side={side} align={align}>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        aria-pressed={pressed}
+        className={`icon-btn ${pressed ? 'bg-surface-2 text-fg' : ''} ${className}`}
+      >
+        <Icon className="h-[18px] w-[18px]" aria-hidden />
+      </button>
+    </Tooltip>
   );
 }
 

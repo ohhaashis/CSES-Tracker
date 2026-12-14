@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { AuthLayout } from '../components/Layouts';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function NotFoundPage() {
+  useDocumentTitle('Page not found');
   return (
     <AuthLayout>
       <div className="card p-8 text-center">

@@ -5,10 +5,12 @@ import {
   reauthenticateWithPopup,
 } from 'firebase/auth';
 import { collection, doc, getDocs, updateDoc, writeBatch } from 'firebase/firestore';
-import { ExternalLink, RefreshCw, RotateCcw, Trash2 } from 'lucide-react';
+import { ExternalLink, Globe, RefreshCw, RotateCcw, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Field, FormError } from '../components/AuthForm';
 import { ConfirmDialog } from '../components/Modal';
+import { ShareButton } from '../components/ShareButton';
 import { VerifyHandle } from '../components/VerifyHandle';
 import { Avatar, CfHandle, Spinner, VerifiedBadge } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
@@ -17,10 +19,86 @@ import { useToast } from '../context/ToastContext';
 import { fetchCfUser, formatRank, rankColorClass } from '../lib/cf';
 import { auth, db, googleProvider } from '../lib/firebase';
 import { errorMessage } from '../lib/errors';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
+import { setProfilePublic } from '../lib/userActions';
 
 type Dialog = 'reset' | 'delete' | null;
 
+function PublicProfileSettings() {
+  const { user, profile } = useAuth();
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  if (!user || !profile) return null;
+  const { isPublic, handle, handleLower } = profile;
+  const uid = user.uid;
+  const path = `/u/${encodeURIComponent(handle)}`;
+
+  async function toggle() {
+    setBusy(true);
+    try {
+      await setProfilePublic(uid, handleLower, !isPublic);
+      toast.show(
+        isPublic ? 'Your profile is now private.' : 'Your profile is now public.',
+        'success',
+      );
+    } catch (err) {
+      toast.show(`Couldn't update visibility. ${errorMessage(err)}`, 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="card p-5 sm:p-6" aria-labelledby="public-heading">
+      <h2 id="public-heading" className="font-semibold">
+        Public profile
+      </h2>
+      <p className="mt-1 text-sm text-muted">
+        Shows your handle, rank, solved count, streaks, heatmap and topic progress at{' '}
+        <span className="font-medium text-fg">
+          {window.location.host}
+          {path}
+        </span>
+        . Your email and notes are never shared.
+      </p>
+      <div className="mt-4 flex items-center justify-between gap-4 rounded-lg bg-surface-2 px-4 py-3">
+        <span id="public-switch-label" className="text-sm font-medium">
+          Make my profile public
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={isPublic}
+          aria-labelledby="public-switch-label"
+          onClick={toggle}
+          disabled={busy}
+          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-150 disabled:opacity-60 ${
+            isPublic ? 'bg-accent-solid' : 'bg-line-strong'
+          }`}
+        >
+          <span
+            aria-hidden
+            className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform duration-150 ${
+              isPublic ? 'translate-x-[22px]' : 'translate-x-0.5'
+            }`}
+          />
+        </button>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <ShareButton handle={handle} isPublic={isPublic} label="Copy profile link" />
+        {isPublic && (
+          <Link to={path} className="btn-ghost">
+            <Globe className="h-4 w-4" aria-hidden />
+            View public profile
+          </Link>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function ProfilePage() {
+  useDocumentTitle('Profile');
   const { user, profile, setSuspended } = useAuth();
   const { progress, resetAll } = useProgress();
   const toast = useToast();
@@ -115,6 +193,7 @@ export function ProfilePage() {
         await batch.commit();
       }
       const batch = writeBatch(db);
+      batch.delete(doc(db, 'publicProfiles', profile.handleLower));
       batch.delete(doc(db, 'handles', profile.handleLower));
       batch.delete(doc(db, 'users', current.uid));
       await batch.commit();
@@ -195,6 +274,8 @@ export function ProfilePage() {
           </p>
         )}
       </section>
+
+      <PublicProfileSettings />
 
       <section className="card p-5 sm:p-6" aria-label="Account">
         <h2 className="font-semibold">Account</h2>

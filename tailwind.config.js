@@ -28,6 +28,28 @@ export default {
         'accent-solid': token('accent-solid'), // primary button background
         'accent-solid-hover': token('accent-solid-hover'),
         'accent-soft': token('accent-soft'), // tinted backgrounds
+        success: token('success'), // "done" text
+        'success-solid': token('success-solid'), // solved check, complete bars
+        'success-soft': token('success-soft'), // solved row tint
+        easy: token('easy'), // difficulty graphics (ring arcs, bars)
+        medium: token('medium'),
+        hard: token('hard'),
+        flame: token('flame'), // active streak
+        'heat-0': token('heat-0'), // heatmap scale (GitHub/LeetCode green)
+        'heat-1': token('heat-1'),
+        'heat-2': token('heat-2'),
+        'heat-3': token('heat-3'),
+        'heat-4': token('heat-4'),
+      },
+      keyframes: {
+        pop: {
+          '0%': { transform: 'scale(0.8)' },
+          '60%': { transform: 'scale(1.12)' },
+          '100%': { transform: 'scale(1)' },
+        },
+      },
+      animation: {
+        pop: 'pop 180ms ease-out',
       },
     },
   },

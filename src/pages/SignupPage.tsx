@@ -7,8 +7,10 @@ import { AuthLayout } from '../components/Layouts';
 import { Spinner } from '../components/ui';
 import { auth } from '../lib/firebase';
 import { errorMessage } from '../lib/errors';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function SignupPage() {
+  useDocumentTitle('Sign up');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');

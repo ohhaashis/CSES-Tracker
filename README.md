@@ -12,8 +12,9 @@ _Coming soon._ Add images to `docs/` and reference them here, e.g. `![Dashboard]
 
 - **Accounts**: email/password or Google sign-in (Firebase Auth), plus password reset.
 - **Codeforces handle linking**: looks up your avatar, rating and rank; each handle can be linked to one account only. Optional **handle verification** (submit a compile error to CF 4A within 5 minutes) earns a check badge.
-- **Dashboard**: total solved / %, solved today, current and longest streak, a GitHub-style **365-day activity heatmap** (custom SVG), per-topic progress, a difficulty breakdown and recent solves.
-- **Sheet**: all 18 CSES sections (400 problems) as accordions, with search, status filters (All / Solved / Unsolved / Starred), a difficulty filter, expand/collapse all, ★ revision stars and per-problem notes. Deep links like `/sheet#graph-algorithms` work.
+- **Dashboard**: solved / total with an Easy / Medium / Hard breakdown and ring, a streak card (current, longest, active days), a **daily goal** (1–10 problems, with confetti when reached unless reduced motion is on), "Up next", a random unsolved problem (optionally from one topic), a GitHub-style **activity heatmap** with a year selector, per-topic progress and recent solves.
+- **Sheet**: all 18 CSES sections (400 problems) as accordions, with search (press `/`), status and difficulty filters, Up next, Random, expand/collapse all, ★ revision stars, per-problem notes and a **zen mode** that hides everything but the list. Deep links like `/sheet#graph-algorithms` and `/sheet#problem-1068` work.
+- **Public profile** at `/u/<handle>`: a read-only page with your rank, solved counts, streaks, heatmap and topic progress. Anyone can view it without logging in. It's on by default, and you can turn it off on the Profile page. It never includes your email or notes.
 - **Optimistic updates**: ticks show instantly and roll back with a toast if the write fails.
 - **Light/dark theme**, saved per user.
 - Responsive, keyboard-accessible, visible focus rings.
@@ -113,17 +114,21 @@ The script prints per-section counts so you can sanity-check the result (current
 
 ## Data model (Firestore)
 
-| Path                               | Fields                                                                        |
-| ---------------------------------- | ----------------------------------------------------------------------------- |
-| `users/{uid}`                      | `handle, handleLower, cfRating, cfRank, cfAvatar, verified, theme, createdAt` |
-| `handles/{handleLower}`            | `uid` (enforces one account per Codeforces handle)                            |
-| `users/{uid}/progress/{problemId}` | `solved, solvedAt, starred, note, updatedAt`                                  |
+| Path                               | Fields                                                                                                                                             |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `users/{uid}`                      | `handle, handleLower, cfRating, cfRank, cfAvatar, verified, theme, createdAt`                                                                      |
+| `handles/{handleLower}`            | `uid` (enforces one account per Codeforces handle)                                                                                                 |
+| `users/{uid}/progress/{problemId}` | `solved, solvedAt, starred, note, updatedAt`                                                                                                       |
+| `publicProfiles/{handleLower}`     | `handle, cfRating, cfRank, cfAvatar, verified, totalSolved, sectionCounts, difficultyCounts, currentStreak, longestStreak, dailyCounts, updatedAt` |
+
+`users/{uid}` can also hold `dailyGoal` (1–10) and `isPublic`. The public profile is a summary the owner's browser writes, at most once every few seconds.
 
 The rules ([firestore.rules](firestore.rules)):
 
 - Only the owner can read or write their user doc and progress.
 - Handle claims can be created only if they don't exist yet and only in the same batch as the owner's user doc.
 - Only the owner can delete a handle claim.
+- Anyone can read `publicProfiles`, but only the account that owns the handle (per `handles/{h}`) can write or delete one, and only with the whitelisted, type-checked fields.
 - Field types are validated, notes must be under 500 characters, and everything else is denied.
 
 > Verification note: the `verified` flag is set by the client after `/api/cf-verify` succeeds. That's fine for a badge on your own profile, but it isn't tamper-proof. Making it tamper-proof would require setting it from a server with Firebase Admin credentials.

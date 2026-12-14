@@ -8,8 +8,10 @@ import { Spinner } from '../components/ui';
 import { useToast } from '../context/ToastContext';
 import { auth } from '../lib/firebase';
 import { errorMessage } from '../lib/errors';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function LoginPage() {
+  useDocumentTitle('Log in');
   const toast = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
