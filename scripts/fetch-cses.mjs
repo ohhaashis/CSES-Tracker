@@ -43,7 +43,12 @@ async function main() {
   console.log(`Fetching ${LIST_URL} ...`);
   const res = await fetch(LIST_URL, { headers: { 'User-Agent': 'cses-tracker-data-script' } });
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${LIST_URL}`);
-  const root = parse(await res.text());
+  const html = await res.text();
+  const root = parse(html);
+  // Independent count straight from the raw HTML, used as a cross-check below.
+  const rawTaskIds = new Set(
+    [...html.matchAll(/href="\/problemset\/task\/(\d+)"/g)].map((m) => m[1]),
+  );
 
   const sections = [];
   for (const h2 of root.querySelectorAll('h2')) {
@@ -69,6 +74,15 @@ async function main() {
   }
 
   if (sections.length === 0) throw new Error('No sections parsed — has the CSES HTML changed?');
+
+  const parsedIds = new Set(sections.flatMap((s) => s.problems.map((p) => p.id)));
+  const missing = [...rawTaskIds].filter((id) => !parsedIds.has(id));
+  if (missing.length > 0 || parsedIds.size !== rawTaskIds.size) {
+    throw new Error(
+      `Parser mismatch: page links ${rawTaskIds.size} tasks, parsed ${parsedIds.size}. ` +
+        `Missing IDs: ${missing.join(', ') || '(none)'}`,
+    );
+  }
 
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(sections, null, 2) + '\n', 'utf8');
