@@ -2,6 +2,7 @@ import { AlertTriangle, BadgeCheck, Loader2, type LucideIcon } from 'lucide-reac
 import type { ReactNode } from 'react';
 import type { Difficulty } from '../lib/stats';
 import { rankColorClass } from '../lib/cf';
+import { usePalette } from '../lib/palette';
 
 export function Spinner({ className = 'h-5 w-5' }: { className?: string }) {
   return <Loader2 className={`animate-spin ${className}`} aria-hidden />;
@@ -31,7 +32,9 @@ export function ProgressBar({
   className?: string;
   label?: string;
 }) {
+  const p = usePalette();
   const pct = max > 0 ? Math.round((value / max) * 100) : 0;
+  const done = max > 0 && value >= max;
   return (
     <div
       role="progressbar"
@@ -42,10 +45,12 @@ export function ProgressBar({
       className={`w-full overflow-hidden rounded-full bg-line ${className}`}
     >
       <div
-        className={`h-full rounded-full transition-[width] duration-200 ${
-          max > 0 && value >= max ? 'bg-success-solid' : 'bg-accent'
-        }`}
-        style={{ width: `${pct}%` }}
+        className="h-full rounded-full transition-[width] duration-200"
+        style={{
+          width: `${pct}%`,
+          minWidth: value > 0 ? 6 : 0,
+          backgroundColor: done ? p.success : p.accent,
+        }}
       />
     </div>
   );
@@ -53,7 +58,8 @@ export function ProgressBar({
 
 export interface BarSegment {
   value: number;
-  className: string;
+  /** Fill color (hex). */
+  color: string;
   label: string;
 }
 
@@ -84,8 +90,12 @@ export function SegmentedBar({
           <div
             key={s.label}
             title={`${s.label}: ${s.value}`}
-            className={`h-full transition-[width] duration-200 first:rounded-l-full last:rounded-r-full ${s.className}`}
-            style={{ width: `${(s.value / Math.max(1, max)) * 100}%` }}
+            className="h-full shrink-0 transition-[width] duration-200 first:rounded-l-full last:rounded-r-full"
+            style={{
+              width: `${(s.value / Math.max(1, max)) * 100}%`,
+              minWidth: 6,
+              backgroundColor: s.color,
+            }}
           />
         ) : null,
       )}

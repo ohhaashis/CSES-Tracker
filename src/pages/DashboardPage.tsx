@@ -13,8 +13,9 @@ import { Link } from 'react-router-dom';
 import { Heatmap } from '../components/Heatmap';
 import { ShareButton } from '../components/ShareButton';
 import { ProgressRing } from '../components/ProgressRing';
-import { Card, RingCard, StreakCard, TopicList } from '../components/StatsCards';
-import { DIFF_BG } from '../lib/difficultyColors';
+import { CfProfileCard } from '../components/CfProfileCard';
+import { Card, SolvedGauge, StreakCard, TopicList } from '../components/StatsCards';
+import { usePalette } from '../lib/palette';
 import { DifficultyPill, EmptyState, ErrorState, SegmentedBar, Skeleton } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
 import { useProgress, useStats } from '../context/ProgressContext';
@@ -39,6 +40,7 @@ function HeroCard() {
   const { profile } = useAuth();
   const { progress } = useProgress();
   const stats = useStats();
+  const p = usePalette();
   const next = nextUnsolved(SECTIONS, progress);
   const pct = stats.total ? Math.round((stats.solved / stats.total) * 100) : 0;
 
@@ -64,13 +66,17 @@ function HeroCard() {
         segments={DIFFICULTIES.map((d) => ({
           label: d,
           value: stats.difficulty[d].solved,
-          className: DIFF_BG[d],
+          color: p.difficulty[d].graphic,
         }))}
       />
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         {DIFFICULTIES.map((d) => (
           <li key={d} className="flex items-center gap-1.5">
-            <span className={`h-2 w-2 rounded-full ${DIFF_BG[d]}`} aria-hidden />
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: p.difficulty[d].graphic }}
+              aria-hidden
+            />
             <span className="text-muted">{d}</span>
             <span className="font-medium tabular-nums">
               {stats.difficulty[d].solved} / {stats.difficulty[d].total}
@@ -101,6 +107,7 @@ function DailyGoalCard() {
   const { user, profile } = useAuth();
   const { solvedToday } = useStats();
   const toast = useToast();
+  const p = usePalette();
   const [pending, setPending] = useState<number | null>(null);
   const goal = pending ?? profile?.dailyGoal ?? 2;
   const g = goalProgress(solvedToday, goal);
@@ -131,12 +138,12 @@ function DailyGoalCard() {
             {
               label: 'Today',
               value: Math.min(g.solved, g.goal),
-              className: g.reached ? 'stroke-success-solid' : 'stroke-accent',
+              color: p.goal,
             },
           ]}
           center={
             g.reached ? (
-              <Check className="h-7 w-7 text-success" aria-hidden />
+              <Check className="h-7 w-7" style={{ color: p.goal }} aria-hidden />
             ) : (
               <span className="text-lg font-semibold tabular-nums">
                 {g.solved}
@@ -150,7 +157,10 @@ function DailyGoalCard() {
           <p className="text-lg font-semibold tabular-nums">
             {g.solved} / {g.goal} today
           </p>
-          <p className={`text-xs ${g.reached ? 'font-medium text-success' : 'text-muted'}`}>
+          <p
+            className={`text-xs ${g.reached ? 'font-medium' : 'text-muted'}`}
+            style={g.reached ? { color: p.successText } : undefined}
+          >
             {g.reached ? 'Goal reached. Great work!' : `${g.goal - g.solved} more to go`}
           </p>
         </div>
@@ -321,6 +331,7 @@ function SkeletonCard({ h }: { h: string }) {
 function DashboardSkeleton() {
   return (
     <div className="space-y-4 sm:space-y-6" aria-busy="true" aria-label="Loading dashboard">
+      <SkeletonCard h="h-40" />
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <SkeletonCard h="h-36" />
@@ -379,11 +390,20 @@ export function DashboardPage() {
     <>
       {header}
       <div className="space-y-4 sm:space-y-6">
+        {profile && (
+          <CfProfileCard
+            handle={profile.handle}
+            rank={profile.cfRank}
+            rating={profile.cfRating}
+            avatar={profile.cfAvatar}
+            verified={profile.verified}
+          />
+        )}
         <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <HeroCard />
           </div>
-          <RingCard solved={stats.solved} total={stats.total} difficulty={stats.difficulty} />
+          <SolvedGauge solved={stats.solved} total={stats.total} difficulty={stats.difficulty} />
         </div>
 
         <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">

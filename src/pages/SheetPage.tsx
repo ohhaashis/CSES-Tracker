@@ -30,7 +30,7 @@ import {
 } from '../components/ui';
 import { useProgress, useStats } from '../context/ProgressContext';
 import { useToast } from '../context/ToastContext';
-import { DIFF_BG } from '../lib/difficultyColors';
+import { usePalette, useTopicTint } from '../lib/palette';
 import { SECTIONS } from '../lib/problems';
 import { sectionIcon } from '../lib/sectionIcons';
 import {
@@ -117,6 +117,7 @@ const ProblemRow = memo(function ProblemRow({
   onStar,
   onNote,
 }: RowProps) {
+  const p = usePalette();
   const hasNote = entry.note.length > 0;
   const checkLabel =
     entry.solved && entry.solvedAt
@@ -138,7 +139,10 @@ const ProblemRow = memo(function ProblemRow({
             checked={entry.solved}
             onChange={() => onToggle(problem.id)}
             aria-label={`Mark "${problem.name}" as solved`}
-            className="peer absolute inset-0 h-6 w-6 cursor-pointer appearance-none rounded-full border-2 border-line-strong bg-surface transition-colors duration-150 checked:border-success-solid checked:bg-success-solid hover:border-success-solid"
+            className="peer absolute inset-0 h-6 w-6 cursor-pointer appearance-none rounded-full border-2 border-line-strong bg-surface transition-colors duration-150 hover:border-success-solid"
+            style={
+              entry.solved ? { backgroundColor: p.success, borderColor: p.success } : undefined
+            }
           />
           <Check
             aria-hidden
@@ -185,7 +189,17 @@ const ProblemRow = memo(function ProblemRow({
             }
             title={entry.starred ? 'Starred for revision' : 'Star for revision'}
           >
-            <Star className={`h-4 w-4 ${entry.starred ? 'fill-medium text-medium' : ''}`} />
+            <Star
+              className="h-4 w-4"
+              style={
+                entry.starred
+                  ? {
+                      fill: p.difficulty.Medium.graphic,
+                      color: p.difficulty.Medium.graphic,
+                    }
+                  : undefined
+              }
+            />
           </button>
         </div>
         <div className="text-center">
@@ -325,6 +339,8 @@ export function SheetPage() {
   useDocumentTitle('Sheet');
   const { status, error, progress, toggleSolved, toggleStar } = useProgress();
   const stats = useStats();
+  const palette = usePalette();
+  const tint = useTopicTint();
   const toast = useToast();
   const { hash } = useLocation();
   const { zen, setZen } = useZen();
@@ -484,7 +500,11 @@ export function SheetPage() {
                 <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
                   {DIFFICULTIES.map((d) => (
                     <span key={d} className="flex items-center gap-1">
-                      <span className={`h-2 w-2 rounded-full ${DIFF_BG[d]}`} aria-hidden />
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: palette.difficulty[d].graphic }}
+                        aria-hidden
+                      />
                       <span className="text-muted">{d}</span>
                       <span className="font-medium tabular-nums">
                         {stats.difficulty[d].solved}/{stats.difficulty[d].total}
@@ -500,7 +520,7 @@ export function SheetPage() {
                 segments={DIFFICULTIES.map((d) => ({
                   label: d,
                   value: stats.difficulty[d].solved,
-                  className: DIFF_BG[d],
+                  color: palette.difficulty[d].graphic,
                 }))}
               />
             </div>
@@ -648,9 +668,15 @@ export function SheetPage() {
                       className="flex w-full items-center gap-3 px-3 py-3 text-left transition-colors duration-150 hover:bg-surface-2 sm:px-4"
                     >
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                          done ? 'bg-success-soft text-success' : 'bg-surface-2 text-fg-soft'
-                        }`}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                        style={
+                          done
+                            ? {
+                                backgroundColor: `${palette.success}1f`,
+                                color: palette.successText,
+                              }
+                            : tint(SECTIONS.findIndex((x) => x.slug === s.slug))
+                        }
                       >
                         {done ? (
                           <Check className="h-4 w-4" aria-hidden />

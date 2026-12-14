@@ -1,10 +1,11 @@
-import { CalendarDays, CheckCircle2, Flame, Trophy } from 'lucide-react';
+import { CalendarDays, Check, CheckCircle2, Trophy } from 'lucide-react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { DIFF_BG } from '../lib/difficultyColors';
+import { usePalette, useTopicTint } from '../lib/palette';
 import { sectionIcon } from '../lib/sectionIcons';
-import { DIFFICULTIES, type Difficulty, type StreakState } from '../lib/stats';
-import { ProgressRing } from './ProgressRing';
+import { DIFFICULTIES, streakHint, type Difficulty, type StreakState } from '../lib/stats';
+import { StreakFlame } from './StreakFlame';
 import { ProgressBar } from './ui';
 
 export function Card({
@@ -31,16 +32,36 @@ export function Card({
   );
 }
 
-const DIFF_STROKE: Record<Difficulty, string> = {
-  Easy: 'stroke-easy',
-  Medium: 'stroke-medium',
-  Hard: 'stroke-hard',
-};
-
 export type DifficultyCounts = Record<Difficulty, { solved: number; total: number }>;
 
-/** LeetCode-style donut of solved problems split by difficulty, with a legend. */
-export function RingCard({
+/* ------------------------------------------------------------------ solved gauge */
+
+const SIZE = 168;
+const STROKE = 9;
+const R = (SIZE - STROKE) / 2 - 2;
+const C = SIZE / 2;
+const SWEEP = 270; // degrees; the gap is at the bottom
+const START = 135; // bottom-left, measured clockwise from 3 o'clock
+const GAP = 10; // degrees between difficulty tracks (room for round caps)
+const VIEW_H = Math.ceil(C + R * Math.sin(Math.PI / 4) + STROKE / 2 + 2);
+
+function point(deg: number) {
+  const a = (deg * Math.PI) / 180;
+  return `${(C + R * Math.cos(a)).toFixed(2)} ${(C + R * Math.sin(a)).toFixed(2)}`;
+}
+
+function arcPath(from: number, to: number) {
+  return `M ${point(from)} A ${R} ${R} 0 ${to - from > 180 ? 1 : 0} 1 ${point(to)}`;
+}
+
+const SHORT: Record<Difficulty, string> = { Easy: 'Easy', Medium: 'Med.', Hard: 'Hard' };
+
+/**
+ * LeetCode-style 270° gauge. Each difficulty gets a track sized by its share of
+ * all problems, filled by how many of them are solved. Hovering a legend box
+ * (or an arc) highlights that difficulty.
+ */
+export function SolvedGauge({
   solved,
   total,
   difficulty,
@@ -49,44 +70,116 @@ export function RingCard({
   total: number;
   difficulty: DifficultyCounts;
 }) {
-  const pct = total ? Math.round((solved / total) * 100) : 0;
+  const p = usePalette();
+  const [active, setActive] = useState<Difficulty | null>(null);
+  const usable = SWEEP - GAP * (DIFFICULTIES.length - 1);
+
+  let cursor = START;
+  const tracks = DIFFICULTIES.map((d) => {
+    const share = total ? difficulty[d].total / total : 1 / DIFFICULTIES.length;
+    const from = cursor;
+    const to = from + usable * share;
+    cursor = to + GAP;
+    const frac = difficulty[d].total ? difficulty[d].solved / difficulty[d].total : 0;
+    return { d, from, to, fillTo: from + (to - from) * frac };
+  });
+
+  const shown = active ? difficulty[active] : null;
+
   return (
     <Card title="Solved problems" className="h-full">
-      <div className="flex flex-wrap items-center justify-center gap-5 sm:flex-nowrap sm:justify-start">
-        <ProgressRing
-          size={136}
-          max={total}
-          label={`${solved} of ${total} solved: ${DIFFICULTIES.map((d) => `${d} ${difficulty[d].solved}`).join(', ')}`}
-          segments={DIFFICULTIES.map((d) => ({
-            label: d,
-            value: difficulty[d].solved,
-            of: difficulty[d].total,
-            className: DIFF_STROKE[d],
-          }))}
-          center={
-            <>
-              <span className="text-3xl font-semibold tabular-nums">
-                {pct}
-                <span className="text-lg">%</span>
-              </span>
-              <span className="text-xs text-muted">{solved} solved</span>
-            </>
-          }
-        />
-        <ul className="w-full min-w-0 max-w-[14rem] space-y-2">
+      <div className="flex flex-wrap items-center justify-center gap-5 sm:flex-nowrap">
+        <div className="relative shrink-0" style={{ width: SIZE, height: VIEW_H }}>
+          <svg
+            width={SIZE}
+            height={VIEW_H}
+            viewBox={`0 0 ${SIZE} ${VIEW_H}`}
+            role="img"
+            aria-label={`${solved} of ${total} solved: ${DIFFICULTIES.map((d) => `${d} ${difficulty[d].solved} of ${difficulty[d].total}`).join(', ')}`}
+          >
+            {tracks.map(({ d, from, to, fillTo }) => {
+              const dim = active !== null && active !== d;
+              const w = active === d ? STROKE + 3 : STROKE;
+              return (
+                <g
+                  key={d}
+                  opacity={dim ? 0.3 : 1}
+                  className="transition-opacity duration-150"
+                  onMouseEnter={() => setActive(d)}
+                  onMouseLeave={() => setActive(null)}
+                >
+                  <path
+                    d={arcPath(from, to)}
+                    fill="none"
+                    stroke={p.track}
+                    strokeWidth={w}
+                    strokeLinecap="round"
+                  />
+                  {fillTo > from && (
+                    <path
+                      d={arcPath(from, Math.max(fillTo, from + 0.01))}
+                      fill="none"
+                      stroke={p.difficulty[d].graphic}
+                      strokeWidth={w}
+                      strokeLinecap="round"
+                    />
+                  )}
+                  <title>
+                    {d}: {difficulty[d].solved} / {difficulty[d].total}
+                  </title>
+                </g>
+              );
+            })}
+          </svg>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-2 text-center">
+            {active && shown ? (
+              <>
+                <span className="text-3xl font-semibold tabular-nums">
+                  {shown.solved}
+                  <span className="text-base font-medium text-muted">/{shown.total}</span>
+                </span>
+                <span className="text-sm font-medium" style={{ color: p.difficulty[active].text }}>
+                  {active}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="text-4xl font-semibold tracking-tight tabular-nums">
+                  {solved}
+                  <span className="text-base font-medium text-muted">/{total}</span>
+                </span>
+                <span className="mt-0.5 inline-flex items-center gap-1 text-sm text-muted">
+                  <Check className="h-4 w-4" style={{ color: p.success }} aria-hidden />
+                  Solved
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+
+        <ul className="grid w-full grid-cols-3 gap-2 sm:flex sm:max-w-[9.5rem] sm:flex-col">
           {DIFFICULTIES.map((d) => (
             <li
               key={d}
-              className="flex items-center justify-between gap-2 rounded-lg bg-surface-2 px-2.5 py-2 text-sm"
+              tabIndex={0}
+              onMouseEnter={() => setActive(d)}
+              onMouseLeave={() => setActive(null)}
+              onFocus={() => setActive(d)}
+              onBlur={() => setActive(null)}
+              className="cursor-default rounded-lg px-3 py-1.5 text-center outline-offset-1"
+              style={{
+                backgroundColor: p.difficulty[d].tint,
+                boxShadow:
+                  active === d ? `inset 0 0 0 1.5px ${p.difficulty[d].graphic}` : undefined,
+              }}
             >
-              <span className="flex items-center gap-2 font-medium">
-                <span className={`h-2.5 w-2.5 rounded-full ${DIFF_BG[d]}`} aria-hidden />
-                {d}
-              </span>
-              <span className="whitespace-nowrap tabular-nums">
-                <span className="font-semibold">{difficulty[d].solved}</span>
-                <span className="text-muted"> / {difficulty[d].total}</span>
-              </span>
+              <div className="text-xs font-semibold" style={{ color: p.difficulty[d].text }}>
+                {SHORT[d]}
+              </div>
+              <div className="text-sm font-semibold tabular-nums">
+                {difficulty[d].solved}
+                <span className="font-normal text-muted">/{difficulty[d].total}</span>
+              </div>
             </li>
           ))}
         </ul>
@@ -95,22 +188,9 @@ export function RingCard({
   );
 }
 
-export function StreakFlame({
-  state,
-  className = 'h-5 w-5',
-}: {
-  state: StreakState;
-  className?: string;
-}) {
-  return (
-    <Flame
-      aria-hidden
-      className={`${className} ${state === 'active' ? 'fill-flame text-flame' : 'text-muted'}`}
-    />
-  );
-}
+/* ------------------------------------------------------------------ streak card */
 
-/** Current streak with a flame that is lit only when something was solved today. */
+/** Big flame, "N day streak", then longest streak and total active days. */
 export function StreakCard({
   current,
   longest,
@@ -124,35 +204,29 @@ export function StreakCard({
   state: StreakState;
   showHint?: boolean;
 }) {
-  const hint =
-    state === 'active'
-      ? 'You solved something today. Nice!'
-      : state === 'pending'
-        ? 'Solve one today to keep your streak'
-        : 'Start a streak today';
+  const p = usePalette();
   return (
     <Card className="h-full">
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-4">
         <span
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-            state === 'active' ? 'bg-flame/10' : 'bg-surface-2'
-          }`}
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface-2"
+          style={state === 'active' ? { backgroundColor: p.flame.tint } : undefined}
         >
-          <StreakFlame state={state} className="h-6 w-6" />
+          <StreakFlame state={state} className="h-9 w-9" />
         </span>
         <div className="min-w-0">
-          <p className="text-sm text-muted">Current streak</p>
           <p className="text-2xl font-semibold tabular-nums">
-            {current} <span className="text-base font-medium">day{current === 1 ? '' : 's'}</span>
+            <span style={state === 'active' ? { color: p.flame.text } : undefined}>{current}</span>{' '}
+            <span className="text-base font-medium">day streak</span>
           </p>
-          {showHint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
+          {showHint && <p className="mt-0.5 text-sm text-muted">{streakHint(state)}</p>}
         </div>
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-line-soft pt-4 text-sm">
         <div>
           <dt className="flex items-center gap-1.5 text-muted">
             <Trophy className="h-4 w-4" aria-hidden />
-            Longest
+            Longest streak
           </dt>
           <dd className="mt-0.5 font-semibold tabular-nums">
             {longest} day{longest === 1 ? '' : 's'}
@@ -161,7 +235,7 @@ export function StreakCard({
         <div>
           <dt className="flex items-center gap-1.5 text-muted">
             <CalendarDays className="h-4 w-4" aria-hidden />
-            Active days
+            Total active days
           </dt>
           <dd className="mt-0.5 font-semibold tabular-nums">{activeDays}</dd>
         </div>
@@ -169,6 +243,8 @@ export function StreakCard({
     </Card>
   );
 }
+
+/* ------------------------------------------------------------------ topics */
 
 export interface TopicRow {
   section: string;
@@ -178,19 +254,29 @@ export interface TopicRow {
 }
 
 /** Topic-wise progress. With `linkToSheet`, each row opens that section on the Sheet. */
-export function TopicList({ rows, linkToSheet }: { rows: TopicRow[]; linkToSheet?: boolean }) {
+export function TopicList({
+  rows,
+  linkToSheet,
+  startIndex = 0,
+}: {
+  rows: TopicRow[];
+  linkToSheet?: boolean;
+  /** Offset for the icon tint when a list is split into columns. */
+  startIndex?: number;
+}) {
+  const p = usePalette();
+  const tint = useTopicTint();
   return (
     <ul className="-mx-2 divide-y divide-line-soft">
-      {rows.map((s) => {
+      {rows.map((s, i) => {
         const Icon = sectionIcon(s.slug);
         const done = s.total > 0 && s.solved >= s.total;
         const pct = s.total ? Math.round((s.solved / s.total) * 100) : 0;
         const body = (
           <div className="flex items-center gap-3">
             <span
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                done ? 'bg-success-soft text-success' : 'bg-surface-2 text-fg-soft'
-              }`}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+              style={tint(startIndex + i)}
             >
               <Icon className="h-4 w-4" aria-hidden />
             </span>
@@ -213,7 +299,10 @@ export function TopicList({ rows, linkToSheet }: { rows: TopicRow[]; linkToSheet
               />
               <p className="mt-1 text-xs text-muted">
                 {done ? (
-                  <span className="inline-flex items-center gap-1 font-medium text-success">
+                  <span
+                    className="inline-flex items-center gap-1 font-medium"
+                    style={{ color: p.successText }}
+                  >
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
                     Complete
                   </span>

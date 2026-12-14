@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { usePalette } from '../lib/palette';
 
 export interface RingSegment {
   label: string;
   value: number;
   /** Total for this segment, shown on hover ("56 / 139"). */
   of?: number;
-  /** Tailwind stroke class, e.g. "stroke-easy". */
-  className: string;
+  /** Stroke color (hex). */
+  color: string;
 }
 
 /**
@@ -29,6 +30,7 @@ export function ProgressRing({
   center: ReactNode;
   label: string;
 }) {
+  const track = usePalette().track;
   const [hovered, setHovered] = useState<RingSegment | null>(null);
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -52,14 +54,7 @@ export function ProgressRing({
         aria-label={label}
         className="-rotate-90"
       >
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          strokeWidth={stroke}
-          className="stroke-line"
-        />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} stroke={track} />
         {arcs.map(({ s, start, len }) =>
           len > 0 ? (
             <circle
@@ -72,7 +67,8 @@ export function ProgressRing({
               strokeLinecap="butt"
               strokeDasharray={`${len} ${c - len}`}
               strokeDashoffset={-start}
-              className={`cursor-default transition-[stroke-width] duration-150 ${s.className}`}
+              stroke={s.color}
+              className="cursor-default transition-[stroke-width] duration-150"
               onMouseEnter={() => setHovered(s)}
               onMouseLeave={() => setHovered(null)}
             >

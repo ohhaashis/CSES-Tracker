@@ -54,3 +54,20 @@ export function formatRank(rank: string | null | undefined): string {
   if (!rank) return 'Unrated';
   return rank.replace(/\b\w/g, (c) => c.toUpperCase());
 }
+
+export interface RatingChange {
+  contestId: number;
+  contestName: string;
+  rank: number;
+  oldRating: number;
+  newRating: number;
+  /** Unix seconds. */
+  time: number;
+}
+
+export async function fetchCfRating(handle: string): Promise<RatingChange[]> {
+  const body = await getJson<{ changes: RatingChange[] }>(
+    `/api/cf-rating?handle=${encodeURIComponent(handle)}`,
+  );
+  return Array.isArray(body.changes) ? body.changes : [];
+}

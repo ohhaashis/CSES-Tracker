@@ -12,7 +12,7 @@ _Coming soon._ Add images to `docs/` and reference them here, e.g. `![Dashboard]
 
 - **Accounts**: email/password or Google sign-in (Firebase Auth), plus password reset.
 - **Codeforces handle linking**: looks up your avatar, rating and rank; each handle can be linked to one account only. Optional **handle verification** (submit a compile error to CF 4A within 5 minutes) earns a check badge.
-- **Dashboard**: solved / total with an Easy / Medium / Hard breakdown and ring, a streak card (current, longest, active days), a **daily goal** (1–10 problems, with confetti when reached unless reduced motion is on), "Up next", a random unsolved problem (optionally from one topic), a GitHub-style **activity heatmap** with a year selector, per-topic progress and recent solves.
+- **Dashboard**: a Codeforces-style profile card (rank-colored handle, contest rating and max, and a **rating graph** with rank bands), a LeetCode-style solved gauge with an Easy / Medium / Hard breakdown, a streak card (current, longest, active days), a **daily goal** (1–10 problems, with confetti when reached unless reduced motion is on), "Up next", a random unsolved problem (optionally from one topic), a GitHub-style **activity heatmap** with a year selector, per-topic progress and recent solves.
 - **Sheet**: all 18 CSES sections (400 problems) as accordions, with search (press `/`), status and difficulty filters, Up next, Random, expand/collapse all, ★ revision stars, per-problem notes and a **zen mode** that hides everything but the list. Deep links like `/sheet#graph-algorithms` and `/sheet#problem-1068` work.
 - **Public profile** at `/u/<handle>`: a read-only page with your rank, solved counts, streaks, heatmap and topic progress. Anyone can view it without logging in. It's on by default, and you can turn it off on the Profile page. It never includes your email or notes.
 - **Optimistic updates**: ticks show instantly and roll back with a toast if the write fails.
@@ -27,6 +27,7 @@ _Coming soon._ Add images to `docs/` and reference them here, e.g. `![Dashboard]
 api/                 Vercel serverless functions (Codeforces proxy)
   cf-user.ts         GET /api/cf-user?handle=      -> { handle, rating, rank, avatar }
   cf-verify.ts       GET /api/cf-verify?handle=&since=  -> { verified }
+  cf-rating.ts       GET /api/cf-rating?handle=    -> { handle, changes[] } (cached 1 h)
 scripts/
   fetch-cses.mjs     One-off scraper that writes src/data/problems.json
 src/

@@ -2,25 +2,19 @@ import { doc, onSnapshot, Timestamp, type DocumentData } from 'firebase/firestor
 import { ExternalLink, Lock } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CfProfileCard } from '../components/CfProfileCard';
 import { Heatmap } from '../components/Heatmap';
 import { ShareButton } from '../components/ShareButton';
 import {
   Card,
-  RingCard,
+  SolvedGauge,
   StreakCard,
   TopicList,
   type DifficultyCounts,
 } from '../components/StatsCards';
-import {
-  Avatar,
-  CfHandle,
-  EmptyState,
-  ErrorState,
-  Skeleton,
-  VerifiedBadge,
-} from '../components/ui';
+import { EmptyState, ErrorState, Skeleton } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
-import { formatRank, HANDLE_RE, rankColorClass } from '../lib/cf';
+import { HANDLE_RE } from '../lib/cf';
 import { errorMessage } from '../lib/errors';
 import { db } from '../lib/firebase';
 import { SECTIONS, TOTAL_PROBLEMS } from '../lib/problems';
@@ -113,33 +107,21 @@ export function PublicProfileView({ data }: { data: PublicProfile }) {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <section className="card p-5 sm:p-6" aria-label="Codeforces account">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <Avatar src={data.cfAvatar} name={data.handle} size={80} />
-          <div className="min-w-0 flex-1">
-            <h1 className="flex flex-wrap items-center gap-2 text-2xl">
-              <CfHandle handle={data.handle} rank={data.cfRank} />
-              {data.verified && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
-                  <VerifiedBadge className="h-3.5 w-3.5" />
-                  Verified
-                </span>
-              )}
-            </h1>
-            <p className={`mt-0.5 text-sm font-medium ${rankColorClass(data.cfRank)}`}>
-              {formatRank(data.cfRank)}
-              <span className="font-normal text-muted">
-                {' · '}
-                {data.cfRating !== null ? `Rating ${data.cfRating}` : 'Unrated'}
-              </span>
-            </p>
-            <p className="mt-2 text-sm text-muted">
-              <span className="font-semibold text-fg">{solved}</span> of {TOTAL_PROBLEMS} CSES
-              problems solved
-              {data.updatedAt && <> · updated {relativeTime(data.updatedAt.toDate())}</>}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 sm:flex-col sm:items-stretch">
+      <CfProfileCard
+        handle={data.handle}
+        rank={data.cfRank}
+        rating={data.cfRating}
+        avatar={data.cfAvatar}
+        verified={data.verified}
+        meta={
+          <>
+            <span className="font-semibold text-fg">{solved}</span> of {TOTAL_PROBLEMS} CSES
+            problems solved
+            {data.updatedAt && <> · updated {relativeTime(data.updatedAt.toDate())}</>}
+          </>
+        }
+        actions={
+          <>
             <ShareButton handle={data.handle} isPublic label="Copy link" />
             <a
               href={`https://codeforces.com/profile/${encodeURIComponent(data.handle)}`}
@@ -150,12 +132,12 @@ export function PublicProfileView({ data }: { data: PublicProfile }) {
               <ExternalLink className="h-4 w-4" aria-hidden />
               Codeforces
             </a>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
-        <RingCard solved={solved} total={TOTAL_PROBLEMS} difficulty={difficulty} />
+        <SolvedGauge solved={solved} total={TOTAL_PROBLEMS} difficulty={difficulty} />
         <StreakCard
           current={computed.current}
           longest={Math.max(data.longestStreak, computed.longest)}
@@ -172,7 +154,7 @@ export function PublicProfileView({ data }: { data: PublicProfile }) {
       <Card title="Topics">
         <div className="grid gap-x-8 lg:grid-cols-2">
           <TopicList rows={topics.slice(0, half)} />
-          <TopicList rows={topics.slice(half)} />
+          <TopicList rows={topics.slice(half)} startIndex={half} />
         </div>
       </Card>
     </div>

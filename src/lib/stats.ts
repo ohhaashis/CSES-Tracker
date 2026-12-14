@@ -208,6 +208,52 @@ export function buildYearHeatmap(
 }
 
 /** Calendar years that have at least one solve, newest first. */
+export interface MonthCell {
+  cell: HeatmapCell;
+  col: number;
+  row: number;
+}
+export interface MonthBlock {
+  key: string;
+  label: string;
+  cols: number;
+  cells: MonthCell[];
+}
+
+/**
+ * Splits heatmap days into per-month blocks (LeetCode style): each month gets
+ * its own week columns (Sunday-first rows), so blocks can be drawn with a gap
+ * between months. Days outside the range (null cells) are skipped.
+ */
+export function groupByMonth(weeks: readonly (HeatmapCell | null)[][]): MonthBlock[] {
+  const blocks: MonthBlock[] = [];
+  let current: MonthBlock | null = null;
+  let firstDate: Date | null = null;
+  for (const week of weeks) {
+    for (const cell of week) {
+      if (!cell) continue;
+      const d = cell.date;
+      const key = `${d.getFullYear()}-${d.getMonth()}`;
+      if (!current || current.key !== key) {
+        current = {
+          key,
+          label: d.toLocaleString('en-US', { month: 'short' }),
+          cols: 0,
+          cells: [],
+        };
+        blocks.push(current);
+        firstDate = d;
+      }
+      // Columns count Sunday-started weeks from the block's first day.
+      const offset = Math.round((d.getTime() - firstDate!.getTime()) / 86_400_000);
+      const col = Math.floor((offset + firstDate!.getDay()) / 7);
+      current.cells.push({ cell, col, row: d.getDay() });
+      current.cols = Math.max(current.cols, col + 1);
+    }
+  }
+  return blocks;
+}
+
 export function activityYears(counts: ReadonlyMap<string, number>): number[] {
   const years = new Set<number>();
   for (const [key, n] of counts) if (n > 0) years.add(parseDayKey(key).getFullYear());
@@ -488,4 +534,13 @@ export function buildPublicSummary(
     longestStreak: stats.streaks.longest,
     dailyCounts,
   };
+}
+
+/** One-line hint under the streak count. */
+export function streakHint(state: StreakState): string {
+  return state === 'active'
+    ? 'You solved something today. Nice!'
+    : state === 'pending'
+      ? 'Solve one today to keep your streak'
+      : 'Start a streak today';
 }

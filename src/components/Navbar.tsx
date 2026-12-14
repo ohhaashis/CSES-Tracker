@@ -6,7 +6,8 @@ import { useTheme } from '../context/ThemeContext';
 import { auth } from '../lib/firebase';
 import { useProgress, useStats } from '../context/ProgressContext';
 import { formatRank } from '../lib/cf';
-import { StreakFlame } from './StatsCards';
+import { usePalette } from '../lib/palette';
+import { StreakFlame } from './StreakFlame';
 import { Avatar, CfHandle, Tooltip } from './ui';
 
 const LINKS = [
@@ -44,6 +45,7 @@ export function ThemeToggle() {
 function StreakPill() {
   const { status } = useProgress();
   const { streaks, streakState } = useStats();
+  const p = usePalette();
   if (status !== 'ready') return null;
   const label =
     streakState === 'active'
@@ -57,12 +59,15 @@ function StreakPill() {
         to="/"
         aria-label={label}
         className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold tabular-nums transition-colors duration-150 ${
-          streakState === 'active'
-            ? 'bg-flame/10 text-fg hover:bg-flame/15'
-            : 'bg-surface-2 text-fg-soft hover:text-fg'
+          streakState === 'active' ? '' : 'bg-surface-2 text-fg-soft hover:text-fg'
         }`}
+        style={
+          streakState === 'active'
+            ? { backgroundColor: p.flame.tint, color: p.flame.text }
+            : undefined
+        }
       >
-        <StreakFlame state={streakState} className="h-4 w-4" />
+        <StreakFlame state={streakState} className="h-[18px] w-[18px]" />
         {streaks.current}
       </Link>
     </Tooltip>

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   activityYears,
+  buildHeatmapRange,
+  groupByMonth,
   addDays,
   buildPublicSummary,
   buildYearHeatmap,
@@ -379,5 +381,23 @@ describe('buildPublicSummary', () => {
       dailyCounts: { '2024-06-14': 1, '2024-06-15': 1 },
     });
     expect(JSON.stringify(s)).not.toMatch(/secret|private/);
+  });
+});
+
+describe('groupByMonth', () => {
+  it('splits days into Sunday-first week columns per month', () => {
+    const counts = new Map([['2026-03-02', 2]]);
+    const { weeks } = buildHeatmapRange(counts, new Date(2026, 1, 25), new Date(2026, 2, 10));
+    const blocks = groupByMonth(weeks);
+    expect(blocks.map((b) => b.label)).toEqual(['Feb', 'Mar']);
+    // Feb 25 2026 is a Wednesday: Feb 25..28 fit in one column.
+    expect(blocks[0]!.cols).toBe(1);
+    expect(blocks[0]!.cells[0]).toMatchObject({ col: 0, row: 3 });
+    // Mar 1 2026 is a Sunday: Mar 1..7 in column 0, Mar 8..10 in column 1.
+    expect(blocks[1]!.cols).toBe(2);
+    const mar2 = blocks[1]!.cells.find((c) => c.cell.key === '2026-03-02')!;
+    expect(mar2).toMatchObject({ col: 0, row: 1 });
+    expect(mar2.cell.count).toBe(2);
+    expect(blocks[1]!.cells.at(-1)).toMatchObject({ col: 1, row: 2 });
   });
 });

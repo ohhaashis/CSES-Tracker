@@ -31,15 +31,8 @@ export default {
         success: token('success'), // "done" text
         'success-solid': token('success-solid'), // solved check, complete bars
         'success-soft': token('success-soft'), // solved row tint
-        easy: token('easy'), // difficulty graphics (ring arcs, bars)
-        medium: token('medium'),
-        hard: token('hard'),
-        flame: token('flame'), // active streak
-        'heat-0': token('heat-0'), // heatmap scale (GitHub/LeetCode green)
-        'heat-1': token('heat-1'),
-        'heat-2': token('heat-2'),
-        'heat-3': token('heat-3'),
-        'heat-4': token('heat-4'),
+        // Difficulty, heatmap, streak and rank colors live in src/lib/palette.ts
+        // as hex values applied inline, so they don't depend on CSS variables.
       },
       keyframes: {
         pop: {
@@ -47,9 +40,16 @@ export default {
           '60%': { transform: 'scale(1.12)' },
           '100%': { transform: 'scale(1)' },
         },
+        'flame-pop': {
+          '0%': { transform: 'scale(1)' },
+          '35%': { transform: 'scale(1.35) rotate(-6deg)' },
+          '70%': { transform: 'scale(0.95) rotate(3deg)' },
+          '100%': { transform: 'scale(1)' },
+        },
       },
       animation: {
         pop: 'pop 180ms ease-out',
+        'flame-pop': 'flame-pop 600ms ease-out',
       },
     },
   },
